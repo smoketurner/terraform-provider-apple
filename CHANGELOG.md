@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/smoketurner/terraform-provider-apple/compare/v0.4.1...v0.4.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* read bundle ID capabilities without a limit ([#153](https://github.com/smoketurner/terraform-provider-apple/issues/153)) ([1117ec7](https://github.com/smoketurner/terraform-provider-apple/commit/1117ec7aa94dd82a23d07aaba1bd97e9bd0db9ed))
+
 ## [0.4.1](https://github.com/smoketurner/terraform-provider-apple/compare/v0.4.0...v0.4.1) (2026-12-27)
 
 
