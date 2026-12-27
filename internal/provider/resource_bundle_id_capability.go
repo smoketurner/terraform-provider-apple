@@ -179,8 +179,10 @@ func (r *bundleIDCapabilityResource) Create(ctx context.Context, req resource.Cr
 // findCapability returns the bundle ID's capability of the given type, or nil
 // when it is not enabled or the bundle ID is gone.
 func findCapability(ctx context.Context, c *asc.Client, bundleID, capabilityType string) (*gen.BundleIdCapability, error) {
+	// No limit: App Store Connect rejects the parameter here with PARAMETER_ERROR.ILLEGAL, although
+	// the OpenAPI spec lists it, and returns every capability on one page.
 	out, err := c.BundleIdsBundleIdCapabilitiesGetToManyRelatedWithResponse(ctx, bundleID,
-		&gen.BundleIdsBundleIdCapabilitiesGetToManyRelatedParams{Limit: new(listAll)})
+		&gen.BundleIdsBundleIdCapabilitiesGetToManyRelatedParams{})
 	err = asc.Err(out, err)
 	if asc.IsNotFound(err) {
 		return nil, nil

@@ -1,6 +1,7 @@
 package asctest
 
 import (
+	"math"
 	"net/http"
 
 	"github.com/smoketurner/terraform-provider-apple/internal/asc"
@@ -131,7 +132,14 @@ func (s *Server) BundleIdsBundleIdCapabilitiesGetToManyRelated(w http.ResponseWr
 		notFound(w, "bundleIds", id)
 		return
 	}
-	data, links, meta, ok := page(w, r, s.bundleCapabilities(id), params.Limit, maxLimit)
+	// Observed on the live API, contrary to the OpenAPI spec: this relationship
+	// rejects any limit and returns every capability on one page.
+	if params.Limit != nil {
+		writeError(w, http.StatusBadRequest, "PARAMETER_ERROR.ILLEGAL", "A given parameter is not allowed for this request",
+			"The parameter 'limit' can not be used with this request : This relationship does not support this parameter.", "")
+		return
+	}
+	data, links, meta, ok := page(w, r, s.bundleCapabilities(id), new(math.MaxInt32), math.MaxInt32)
 	if !ok {
 		return
 	}
