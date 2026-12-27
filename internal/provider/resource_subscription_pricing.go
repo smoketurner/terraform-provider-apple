@@ -3,14 +3,17 @@ package provider
 import (
 	"context"
 	"errors"
+	"fmt"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/setvalidator"
 	dsschema "github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/listplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
@@ -35,9 +38,10 @@ const planTypeDoc = "`UPFRONT` for the whole period at once, `MONTHLY` for a yea
 // ---- apple_subscription_price ----
 
 var (
-	_ resource.ResourceWithConfigure   = &subscriptionPriceResource{}
-	_ resource.ResourceWithImportState = &subscriptionPriceResource{}
-	_ resource.ResourceWithIdentity    = &subscriptionPriceResource{}
+	_ resource.ResourceWithConfigure      = &subscriptionPriceResource{}
+	_ resource.ResourceWithImportState    = &subscriptionPriceResource{}
+	_ resource.ResourceWithIdentity       = &subscriptionPriceResource{}
+	_ resource.ResourceWithValidateConfig = &subscriptionPriceResource{}
 )
 
 type subscriptionPriceResource struct {
@@ -46,13 +50,14 @@ type subscriptionPriceResource struct {
 }
 
 type subscriptionPriceModel struct {
-	SubscriptionID       types.String `tfsdk:"subscription_id"`
-	PricePointID         types.String `tfsdk:"price_point_id"`
-	StartDate            types.String `tfsdk:"start_date"`
-	PreserveCurrentPrice types.Bool   `tfsdk:"preserve_current_price"`
-	PlanType             types.String `tfsdk:"plan_type"`
-	ID                   types.String `tfsdk:"id"`
-	Territory            types.String `tfsdk:"territory"`
+	SubscriptionID       types.String     `tfsdk:"subscription_id"`
+	PricePointID         types.String     `tfsdk:"price_point_id"`
+	AdditionalPriceTiers []priceTierModel `tfsdk:"additional_price_tiers"`
+	StartDate            types.String     `tfsdk:"start_date"`
+	PreserveCurrentPrice types.Bool       `tfsdk:"preserve_current_price"`
+	PlanType             types.String     `tfsdk:"plan_type"`
+	ID                   types.String     `tfsdk:"id"`
+	Territory            types.String     `tfsdk:"territory"`
 }
 
 // A price can't be read by ID, so the import ID has the subscription.
@@ -85,13 +90,25 @@ func (r *subscriptionPriceResource) Schema(_ context.Context, _ resource.SchemaR
 		Attributes: map[string]schema.Attribute{
 			"subscription_id": replacedString("App Store Connect ID of the subscription, e.g. `apple_subscription.example.id`."),
 			"price_point_id":  replacedString("ID of the price point, which sets the territory and price."),
-			"start_date":      replacedOptionalString("First day of the price, e.g. `2026-12-01`. Unset means now.", dateValidator),
+			"additional_price_tiers": schema.ListNestedAttribute{
+				MarkdownDescription: "Volume pricing tiers, which lower the price per seat for people who buy more seats: " + tiersRulesDoc +
+					". `price_point_id` sets the price below the first of them. Only for an `UPFRONT` plan.",
+				Optional:      true,
+				Validators:    priceTierValidators(),
+				PlanModifiers: []planmodifier.List{listplanmodifier.RequiresReplace()},
+				NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{
+					"min_quantity":   schema.Int64Attribute{MarkdownDescription: minQuantityDoc, Required: true},
+					"price_point_id": schema.StringAttribute{MarkdownDescription: tierPricePtDoc, Required: true},
+				}},
+			},
+			"start_date": replacedOptionalString("First day of the price, e.g. `2026-12-01`. Unset means now.", dateValidator),
 			"preserve_current_price": schema.BoolAttribute{
-				MarkdownDescription: "For a price increase, whether existing subscribers keep their current price. Defaults to `false`.",
-				Optional:            true,
-				Computed:            true,
-				Default:             booldefault.StaticBool(false),
-				PlanModifiers:       []planmodifier.Bool{boolplanmodifier.RequiresReplace()},
+				MarkdownDescription: "For a price increase, whether existing subscribers keep their current price. Defaults to `false`. " +
+					"`data.apple_subscription_price_change_preview` tells whether a price is an increase.",
+				Optional:      true,
+				Computed:      true,
+				Default:       booldefault.StaticBool(false),
+				PlanModifiers: []planmodifier.Bool{boolplanmodifier.RequiresReplace()},
 			},
 			"plan_type": schema.StringAttribute{
 				MarkdownDescription: "Plan the price is for: " + planTypeDoc + ". Defaults to `UPFRONT`.",
@@ -112,6 +129,35 @@ func (r *subscriptionPriceResource) Configure(_ context.Context, req resource.Co
 
 func (r *subscriptionPriceResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
 	r.importState(ctx, r.client, req, resp)
+}
+
+func (r *subscriptionPriceResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
+	var tiers types.List
+	var planType types.String
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("additional_price_tiers"), &tiers)...)
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("plan_type"), &planType)...)
+	validateTierPlanType(tiers, planType, &resp.Diagnostics)
+}
+
+// addTiers adds the tiers to the request as inline resources, referenced by
+// local IDs.
+func (m *subscriptionPriceModel) addTiers(body *gen.SubscriptionPriceCreateRequest) {
+	if len(m.AdditionalPriceTiers) == 0 {
+		return
+	}
+	refs := asc.Alloc(&asc.Alloc(&body.Data.Relationships.AdditionalPriceTiers).Data)
+	included := asc.Alloc(&body.Included)
+	for i, t := range m.AdditionalPriceTiers {
+		id := fmt.Sprintf("${tier-%d}", i)
+		ref := asc.Push(refs)
+		ref.Id, ref.Type = id, gen.SubscriptionPriceCreateRequestDataRelationshipsAdditionalPriceTiersDataTypeSubscriptionPriceTiers
+		tier := asc.Push(included)
+		tier.Id, tier.Type = &id, gen.SubscriptionPriceTierInlineCreateTypeSubscriptionPriceTiers
+		asc.Alloc(&tier.Attributes).MinQuantity = new(int(t.MinQuantity.ValueInt64()))
+		point := asc.Alloc(&asc.Alloc(&asc.Alloc(&tier.Relationships).SubscriptionPricePoint).Data)
+		point.Id = t.PricePointID.ValueString()
+		point.Type = gen.SubscriptionPriceTierInlineCreateRelationshipsSubscriptionPricePointDataTypeSubscriptionPricePoints
+	}
 }
 
 func (m *subscriptionPriceModel) apply(p *gen.SubscriptionPrice) {
@@ -146,6 +192,7 @@ func (r *subscriptionPriceResource) Create(ctx context.Context, req resource.Cre
 	rel.Subscription.Data.Id, rel.Subscription.Data.Type = plan.SubscriptionID.ValueString(), gen.SubscriptionPriceCreateRequestDataRelationshipsSubscriptionDataTypeSubscriptions
 	rel.SubscriptionPricePoint.Data.Id = plan.PricePointID.ValueString()
 	rel.SubscriptionPricePoint.Data.Type = gen.SubscriptionPriceCreateRequestDataRelationshipsSubscriptionPricePointDataTypeSubscriptionPricePoints
+	plan.addTiers(&body)
 	out, err := r.client.SubscriptionPricesCreateInstanceWithResponse(ctx, body)
 	if err := asc.Err(out, err); err != nil {
 		apiError(&resp.Diagnostics, "add subscription price", err)
@@ -153,6 +200,11 @@ func (r *subscriptionPriceResource) Create(ctx context.Context, req resource.Cre
 	}
 	plan.apply(&out.JSON201.Data)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
+}
+
+func hasPriceTiers(p *gen.SubscriptionPrice) bool {
+	rel := p.Relationships
+	return rel != nil && rel.AdditionalPriceTiers != nil && len(asc.Value(rel.AdditionalPriceTiers.Data)) > 0
 }
 
 func (r *subscriptionPriceResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
@@ -163,8 +215,9 @@ func (r *subscriptionPriceResource) Read(ctx context.Context, req resource.ReadR
 		return
 	}
 	out, err := r.client.SubscriptionsPricesGetToManyRelatedWithResponse(ctx, state.SubscriptionID.ValueString(), &gen.SubscriptionsPricesGetToManyRelatedParams{
-		Include: &[]gen.SubscriptionsPricesGetToManyRelatedParamsInclude{gen.SubscriptionsPricesGetToManyRelatedParamsIncludeSubscriptionPricePoint, gen.SubscriptionsPricesGetToManyRelatedParamsIncludeTerritory},
-		Limit:   new(listAll),
+		Include: &[]gen.SubscriptionsPricesGetToManyRelatedParamsInclude{gen.SubscriptionsPricesGetToManyRelatedParamsIncludeSubscriptionPricePoint,
+			gen.SubscriptionsPricesGetToManyRelatedParamsIncludeTerritory, gen.SubscriptionsPricesGetToManyRelatedParamsIncludeAdditionalPriceTiers},
+		Limit: new(listAll),
 	})
 	var all []gen.SubscriptionPrice
 	if err = asc.Err(out, err); err == nil {
@@ -177,7 +230,11 @@ func (r *subscriptionPriceResource) Read(ctx context.Context, req resource.ReadR
 		for i := range all {
 			if all[i].Id == state.ID.ValueString() {
 				state.apply(&all[i])
-				err = nil
+				state.AdditionalPriceTiers, err = nil, nil
+				// The list doesn't have the tiers' price points.
+				if hasPriceTiers(&all[i]) {
+					state.AdditionalPriceTiers, err = readPriceTiers(ctx, r.client, all[i].Id)
+				}
 			}
 		}
 	}

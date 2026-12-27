@@ -12,17 +12,17 @@ terraform {
   required_providers {
     apple = {
       source  = "smoketurner/apple"
-      version = "~> 0.3"
+      version = "~> 0.4"
     }
   }
 }
 ```
 
 **Status:** pre-1.0; minor releases may contain breaking changes. The provider covers code signing, TestFlight, app
-metadata, App Store versions, pricing and availability, in-app purchases, subscriptions and offers, and users.
-Still to come, per the [roadmap](https://github.com/smoketurner/terraform-provider-apple/issues/17): Xcode Cloud,
+metadata, App Store versions, pricing and availability, in-app purchases, subscriptions and offers, users, Xcode Cloud,
 custom product pages and experiments, app events, App Clips, Game Center, alternative distribution, and analytics.
-[`coverage.yaml`](coverage.yaml) maps each of the spec's operations to its status.
+[`coverage.yaml`](coverage.yaml) maps each of the spec's operations to its status, and the
+[roadmap](https://github.com/smoketurner/terraform-provider-apple/issues/17) tracks what Apple adds.
 
 | Kind | Names |
 |------|-------|
@@ -37,7 +37,7 @@ custom product pages and experiments, app events, App Clips, Game Center, altern
 | App Store versions | `apple_app_store_version`, `apple_app_store_version_localization`, `apple_app_store_review_detail`, `apple_app_store_version_phased_release`, `apple_app_encryption_declaration`, `apple_app_store_version_localization_search_keyword`, `data.apple_app_search_keywords` |
 | Screenshots, previews and files | `apple_app_screenshot_set`, `apple_app_preview_set`, `apple_app_store_review_attachment`, `apple_app_encryption_declaration_document`, `apple_app_store_version_routing_app_coverage` |
 | In-app purchases | `apple_in_app_purchase`, `apple_in_app_purchase_localization`, `apple_in_app_purchase_image`, `apple_in_app_purchase_review_screenshot`, `apple_in_app_purchase_price_schedule`, `apple_in_app_purchase_availability`, `apple_sandbox_tester`, `data.apple_in_app_purchases`, `data.apple_in_app_purchase_price_points`, `data.apple_in_app_purchase_price_point_equalizations`, `data.apple_sandbox_testers`, `apple_submit_in_app_purchase` and `apple_clear_sandbox_purchase_history` actions |
-| Subscriptions | `apple_subscription_group`, `apple_subscription_group_localization`, `apple_subscription`, `apple_subscription_localization`, `apple_subscription_image`, `apple_subscription_review_screenshot`, `apple_subscription_price`, `apple_subscription_plan_availability`, `apple_subscription_grace_period`, `data.apple_subscription_groups`, `data.apple_subscriptions`, `data.apple_subscription_price_points`, `data.apple_subscription_price_point_equalizations`, `apple_submit_subscription` action |
+| Subscriptions | `apple_subscription_group`, `apple_subscription_group_localization`, `apple_subscription`, `apple_subscription_localization`, `apple_subscription_image`, `apple_subscription_review_screenshot`, `apple_subscription_price`, `apple_subscription_plan_availability`, `apple_subscription_grace_period`, `data.apple_subscription_groups`, `data.apple_subscriptions`, `data.apple_subscription_price_points`, `data.apple_subscription_price_point_equalizations`, `data.apple_subscription_price_tiers`, `data.apple_subscription_price_tier_equalizations`, `data.apple_subscription_price_change_preview`, `apple_submit_subscription` action |
 | Offers and promotions | `apple_subscription_introductory_offer`, `apple_subscription_promotional_offer`, `apple_win_back_offer`, `apple_promoted_purchase`, `apple_promoted_purchase_order`, `apple_subscription_offer_code`, `apple_in_app_purchase_offer_code`, `apple_subscription_offer_code_custom_code`, `apple_subscription_offer_code_one_time_use_codes`, `apple_in_app_purchase_offer_code_custom_code`, `apple_in_app_purchase_offer_code_one_time_use_codes`, `data.apple_subscription_offer_code_one_time_use_code_values`, `data.apple_in_app_purchase_offer_code_one_time_use_code_values` |
 | Retention messaging | `apple_retention_message`, `apple_retention_message_version`, `apple_retention_message_localization`, `apple_retention_offer`, `apple_subscription_retention_message`, `apple_subscription_retention_message_offer`, `data.apple_retention_messages`, `apple_submit_retention_message_version` action (Terraform 1.14+) |
 | App Asset Library | `apple_app_asset_library_image`, `apple_app_asset_library_video`, `apple_app_asset_library_placement`, `apple_app_asset_library_placement_order`, `data.apple_app_asset_library`, `data.apple_app_asset_library_placements`, `data.apple_app_asset_library_reference_data` |

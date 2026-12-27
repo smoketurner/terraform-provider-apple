@@ -87,6 +87,9 @@ func (s *Server) AppsUpdateInstance(w http.ResponseWriter, r *http.Request, id s
 		if in.StreamlinedPurchasingEnabled != nil {
 			a.StreamlinedPurchasingEnabled = new(*in.StreamlinedPurchasingEnabled)
 		}
+		if in.GroupPurchaseInvitationMode != nil {
+			a.GroupPurchaseInvitationMode = new(gen.AppAttributesGroupPurchaseInvitationMode(*in.GroupPurchaseInvitationMode))
+		}
 	}
 	out := *app
 	out.Links = resourceLinks(r, "apps", id)

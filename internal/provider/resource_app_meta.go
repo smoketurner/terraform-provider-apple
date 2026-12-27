@@ -39,7 +39,9 @@ func optionalComputedString(desc string, validators ...validator.String) schema.
 var (
 	contentRightsValues = enum(gen.AppUpdateRequestDataAttributesContentRightsDeclarationDOESNOTUSETHIRDPARTYCONTENT,
 		gen.AppUpdateRequestDataAttributesContentRightsDeclarationUSESTHIRDPARTYCONTENT)
-	statusURLVersions = enum(gen.SubscriptionStatusUrlVersionV1, gen.SubscriptionStatusUrlVersionV2)
+	statusURLVersions    = enum(gen.SubscriptionStatusUrlVersionV1, gen.SubscriptionStatusUrlVersionV2)
+	groupInvitationModes = enum(gen.AppUpdateRequestDataAttributesGroupPurchaseInvitationModeAPPLEHOSTED,
+		gen.AppUpdateRequestDataAttributesGroupPurchaseInvitationModeDEVELOPERHOSTED)
 )
 
 var (
@@ -64,6 +66,7 @@ type appSettingsModel struct {
 	SandboxStatusURL             types.String `tfsdk:"subscription_status_url_for_sandbox"`
 	SandboxStatusURLVersion      types.String `tfsdk:"subscription_status_url_version_for_sandbox"`
 	StreamlinedPurchasingEnabled types.Bool   `tfsdk:"streamlined_purchasing_enabled"`
+	GroupPurchaseInvitationMode  types.String `tfsdk:"group_purchase_invitation_mode"`
 }
 
 func newAppSettingsResource() resource.Resource {
@@ -93,6 +96,8 @@ func (r *appSettingsResource) Schema(_ context.Context, _ resource.SchemaRequest
 			"subscription_status_url_version_for_sandbox": optionalComputedString("Version of the sandbox notifications: "+
 				docValues(statusURLVersions)+".", oneOf(statusURLVersions)),
 			"streamlined_purchasing_enabled": optionalBool("Whether streamlined purchasing is enabled."),
+			"group_purchase_invitation_mode": optionalComputedString("Who hosts seat invitations for multiseat purchases, Apple or your app: "+
+				docValues(groupInvitationModes)+".", oneOf(groupInvitationModes)),
 		},
 	}
 }
@@ -112,6 +117,7 @@ func (m *appSettingsModel) apply(a *gen.App) {
 	m.SubscriptionStatusURLVersion, m.SandboxStatusURL = stringValue(at.SubscriptionStatusUrlVersion), stringValue(at.SubscriptionStatusUrlForSandbox)
 	m.SandboxStatusURLVersion = stringValue(at.SubscriptionStatusUrlVersionForSandbox)
 	m.StreamlinedPurchasingEnabled = types.BoolPointerValue(at.StreamlinedPurchasingEnabled)
+	m.GroupPurchaseInvitationMode = stringValue(at.GroupPurchaseInvitationMode)
 }
 
 func (r *appSettingsResource) write(ctx context.Context, plan *appSettingsModel) error {
@@ -131,6 +137,9 @@ func (r *appSettingsResource) write(ctx context.Context, plan *appSettingsModel)
 		a.SubscriptionStatusUrlVersionForSandbox = new(gen.SubscriptionStatusUrlVersion(*v))
 	}
 	a.StreamlinedPurchasingEnabled = boolPtr(plan.StreamlinedPurchasingEnabled)
+	if v := knownString(plan.GroupPurchaseInvitationMode); v != nil {
+		a.GroupPurchaseInvitationMode = new(gen.AppUpdateRequestDataAttributesGroupPurchaseInvitationMode(*v))
+	}
 	out, err := r.client.AppsUpdateInstanceWithResponse(ctx, id, body)
 	if err := asc.Err(out, err); err != nil {
 		return err

@@ -186,10 +186,14 @@ resource "apple_age_rating_declaration" "app" {
 			{
 				Config: cfg(`violence_cartoon_or_fantasy = "INFREQUENT_OR_MILD"
 gambling = false
-kids_age_band = "SIX_TO_EIGHT"`),
+kids_age_band = "SIX_TO_EIGHT"
+shared_location = true
+dating_and_relationships = false`),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("apple_age_rating_declaration.app", "violence_cartoon_or_fantasy", "INFREQUENT_OR_MILD"),
 					resource.TestCheckResourceAttr("apple_age_rating_declaration.app", "kids_age_band", "SIX_TO_EIGHT"),
+					resource.TestCheckResourceAttr("apple_age_rating_declaration.app", "shared_location", "true"),
+					resource.TestCheckResourceAttr("apple_age_rating_declaration.app", "dating_and_relationships", "false"),
 				),
 			},
 			{ResourceName: "apple_age_rating_declaration.app", ImportState: true, ImportStateVerify: true, ImportStateId: appID, ImportStateVerifyIdentifierAttribute: "app_id"},
@@ -246,11 +250,17 @@ resource "apple_app_settings" "app" {
 				ExpectError: regexp.MustCompile(`must be a locale`),
 			},
 			{
-				Config: cfg(`primary_locale = "fr-FR"`),
+				Config:      cfg(`group_purchase_invitation_mode = "NOBODY"`),
+				ExpectError: regexp.MustCompile(`group_purchase_invitation_mode value must be one of`),
+			},
+			{
+				Config: cfg(`primary_locale = "fr-FR"
+group_purchase_invitation_mode = "DEVELOPER_HOSTED"`),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("apple_app_settings.app", "primary_locale", "fr-FR"),
 					resource.TestCheckResourceAttr("apple_app_settings.app", "bundle_id", "com.example.app"),
 					resource.TestCheckResourceAttr("apple_app_settings.app", "subscription_status_url_version", "V2"),
+					resource.TestCheckResourceAttr("apple_app_settings.app", "group_purchase_invitation_mode", "DEVELOPER_HOSTED"),
 				),
 			},
 			{ResourceName: "apple_app_settings.app", ImportState: true, ImportStateVerify: true, ImportStateId: appID, ImportStateVerifyIdentifierAttribute: "app_id"},

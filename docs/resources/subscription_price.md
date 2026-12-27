@@ -35,14 +35,23 @@ resource "apple_subscription_price" "usa" {
 
 ### Optional
 
+- `additional_price_tiers` (Attributes List) Volume pricing tiers, which lower the price per seat for people who buy more seats: at most 4, in ascending order of `min_quantity`, each with a lower price than the one before. `price_point_id` sets the price below the first of them. Only for an `UPFRONT` plan. (see [below for nested schema](#nestedatt--additional_price_tiers))
 - `plan_type` (String) Plan the price is for: `UPFRONT` for the whole period at once, `MONTHLY` for a yearly plan billed monthly. Defaults to `UPFRONT`.
-- `preserve_current_price` (Boolean) For a price increase, whether existing subscribers keep their current price. Defaults to `false`.
+- `preserve_current_price` (Boolean) For a price increase, whether existing subscribers keep their current price. Defaults to `false`. `data.apple_subscription_price_change_preview` tells whether a price is an increase.
 - `start_date` (String) First day of the price, e.g. `2026-12-01`. Unset means now.
 
 ### Read-Only
 
 - `id` (String) App Store Connect ID of the price.
 - `territory` (String) Territory of the price, e.g. `USA`.
+
+<a id="nestedatt--additional_price_tiers"></a>
+### Nested Schema for `additional_price_tiers`
+
+Required:
+
+- `min_quantity` (Number) Lowest number of seats the tier applies to, at least 2.
+- `price_point_id` (String) ID of the price point that sets the tier's price per seat.
 
 ## Import
 
