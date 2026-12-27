@@ -35,7 +35,7 @@ jobs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
-      - uses: googleapis/release-please-action@v5.0.0
+      - uses: googleapis/release-please-action@v5.0.4
         id: release
         with:
           # A personal access token lets CI run on release pull requests;
@@ -61,7 +61,7 @@ jobs:
           ref: ${{ needs.release-please.outputs.tag_name || inputs.tag }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-go@v7.0.0
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version-file: go.mod
           cache: false
