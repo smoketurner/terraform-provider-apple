@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.1](https://github.com/smoketurner/terraform-provider-apple/compare/v0.4.0...v0.4.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* keep the configured platform of a UNIVERSAL bundle ID ([#152](https://github.com/smoketurner/terraform-provider-apple/issues/152)) ([11f2033](https://github.com/smoketurner/terraform-provider-apple/commit/11f2033aa36d46b64899aa8b9cb84582cdffd0e6))
+* use App Store Connect's maximum limit (200) for relationship linkages ([#131](https://github.com/smoketurner/terraform-provider-apple/issues/131)) ([5efa04a](https://github.com/smoketurner/terraform-provider-apple/commit/5efa04a29e4d24ec766d5b822706931aab03be39))
+
 ## [0.4.0](https://github.com/smoketurner/terraform-provider-apple/compare/v0.3.0...v0.4.0) (2026-11-17)
 
 
