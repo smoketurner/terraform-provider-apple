@@ -27,14 +27,16 @@ type subscriptionPlanAvailability struct {
 }
 
 type subscriptionPricingState struct {
-	prices     map[string]*gen.SubscriptionPrice // by price ID
-	priceOwner map[string]string                 // price ID to subscription ID
+	prices     map[string]*gen.SubscriptionPrice      // by price ID
+	priceOwner map[string]string                      // price ID to subscription ID
+	tiers      map[string][]gen.SubscriptionPriceTier // additional tiers by price ID
 	plans      map[string]*subscriptionPlanAvailability
 	grace      map[string]*gen.SubscriptionGracePeriod // by app ID
 }
 
 func newSubscriptionPricingState() *subscriptionPricingState {
 	return &subscriptionPricingState{prices: map[string]*gen.SubscriptionPrice{}, priceOwner: map[string]string{},
+		tiers: map[string][]gen.SubscriptionPriceTier{},
 		plans: map[string]*subscriptionPlanAvailability{}, grace: map[string]*gen.SubscriptionGracePeriod{}}
 }
 
@@ -112,9 +114,16 @@ func (s *Server) SubscriptionPricesCreateInstance(w http.ResponseWriter, r *http
 		conflict(w, "ENTITY_ERROR.RELATIONSHIP.INVALID", "There is no subscriptions with id '"+subID+"'", "/data/relationships/subscription")
 		return
 	}
-	owner, territory, _, ok := parsePricePoint(pointID)
+	owner, territory, base, ok := parsePricePoint(pointID)
 	if !ok || owner != subID {
 		conflict(w, "ENTITY_ERROR.RELATIONSHIP.INVALID", "There is no price point '"+pointID+"' of this subscription.", "/data/relationships/subscriptionPricePoint")
+		return
+	}
+	tiers, ok := inlinePriceTiers(w, &req)
+	if !ok {
+		return
+	}
+	if _, ok := checkPriceTiers(w, subID, territory, base, tiers); !ok {
 		return
 	}
 	price := &gen.SubscriptionPrice{Id: s.newID("Y"), Type: gen.SubscriptionPriceTypeSubscriptionPrices}
@@ -128,6 +137,10 @@ func (s *Server) SubscriptionPricesCreateInstance(w http.ResponseWriter, r *http
 		if in.PreserveCurrentPrice != nil {
 			a.Preserved = new(*in.PreserveCurrentPrice)
 		}
+	}
+	if len(tiers) > 0 && *a.PlanType == gen.SubscriptionPlanTypeMONTHLY {
+		conflict(w, "MULTIPLE_PRICE_TIERS_NOT_SUPPORTED", "A MONTHLY price can't have additional tiers.", "")
+		return
 	}
 	for id, p := range s.subPricing.prices {
 		if s.subPricing.priceOwner[id] == subID && p.Relationships.Territory.Data.Id == territory && *p.Attributes.PlanType == *a.PlanType &&
@@ -143,6 +156,7 @@ func (s *Server) SubscriptionPricesCreateInstance(w http.ResponseWriter, r *http
 	t.Id, t.Type = territory, "territories"
 	s.subPricing.prices[price.Id] = price
 	s.subPricing.priceOwner[price.Id] = subID
+	s.subPricing.tiers[price.Id] = s.newPriceTiers(tiers)
 	writeJSON(w, http.StatusCreated, gen.SubscriptionPriceResponse{Data: *price, Links: docLinks(r)})
 }
 
@@ -158,7 +172,11 @@ func (s *Server) SubscriptionsPricesGetToManyRelated(w http.ResponseWriter, r *h
 		p := s.subPricing.prices[pid]
 		if s.subPricing.priceOwner[pid] == id && matches(params.FilterTerritory, p.Relationships.Territory.Data.Id) &&
 			matches(params.FilterSubscriptionPricePoint, p.Relationships.SubscriptionPricePoint.Data.Id) && matches(params.FilterPlanType, string(*p.Attributes.PlanType)) {
-			items = append(items, *p)
+			if params.Include != nil && slices.Contains(*params.Include, gen.SubscriptionsPricesGetToManyRelatedParamsIncludeAdditionalPriceTiers) {
+				items = append(items, s.withPriceTiers(*p))
+			} else {
+				items = append(items, *p)
+			}
 		}
 	}
 	data, links, meta, ok := page(w, r, items, params.Limit, maxLimit)
@@ -183,6 +201,7 @@ func (s *Server) SubscriptionPricesDeleteInstance(w http.ResponseWriter, _ *http
 	}
 	delete(s.subPricing.prices, id)
 	delete(s.subPricing.priceOwner, id)
+	delete(s.subPricing.tiers, id)
 	w.WriteHeader(http.StatusNoContent)
 }
 

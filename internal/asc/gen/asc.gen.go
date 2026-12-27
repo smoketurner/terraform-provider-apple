@@ -1557,6 +1557,24 @@ func (e AppAttributesContentRightsDeclaration) Valid() bool {
 	}
 }
 
+// Defines values for AppAttributesGroupPurchaseInvitationMode.
+const (
+	AppAttributesGroupPurchaseInvitationModeAPPLEHOSTED     AppAttributesGroupPurchaseInvitationMode = "APPLE_HOSTED"
+	AppAttributesGroupPurchaseInvitationModeDEVELOPERHOSTED AppAttributesGroupPurchaseInvitationMode = "DEVELOPER_HOSTED"
+)
+
+// Valid indicates whether the value is a known member of the AppAttributesGroupPurchaseInvitationMode enum.
+func (e AppAttributesGroupPurchaseInvitationMode) Valid() bool {
+	switch e {
+	case AppAttributesGroupPurchaseInvitationModeAPPLEHOSTED:
+		return true
+	case AppAttributesGroupPurchaseInvitationModeDEVELOPERHOSTED:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AppRelationshipsAndroidToIosAppMappingDetailsDataType.
 const (
 	AppRelationshipsAndroidToIosAppMappingDetailsDataTypeAndroidToIosAppMappingDetails AppRelationshipsAndroidToIosAppMappingDetailsDataType = "androidToIosAppMappingDetails"
@@ -9165,6 +9183,24 @@ func (e AppUpdateRequestDataAttributesContentRightsDeclaration) Valid() bool {
 	case AppUpdateRequestDataAttributesContentRightsDeclarationDOESNOTUSETHIRDPARTYCONTENT:
 		return true
 	case AppUpdateRequestDataAttributesContentRightsDeclarationUSESTHIRDPARTYCONTENT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AppUpdateRequestDataAttributesGroupPurchaseInvitationMode.
+const (
+	AppUpdateRequestDataAttributesGroupPurchaseInvitationModeAPPLEHOSTED     AppUpdateRequestDataAttributesGroupPurchaseInvitationMode = "APPLE_HOSTED"
+	AppUpdateRequestDataAttributesGroupPurchaseInvitationModeDEVELOPERHOSTED AppUpdateRequestDataAttributesGroupPurchaseInvitationMode = "DEVELOPER_HOSTED"
+)
+
+// Valid indicates whether the value is a known member of the AppUpdateRequestDataAttributesGroupPurchaseInvitationMode enum.
+func (e AppUpdateRequestDataAttributesGroupPurchaseInvitationMode) Valid() bool {
+	switch e {
+	case AppUpdateRequestDataAttributesGroupPurchaseInvitationModeAPPLEHOSTED:
+		return true
+	case AppUpdateRequestDataAttributesGroupPurchaseInvitationModeDEVELOPERHOSTED:
 		return true
 	default:
 		return false
@@ -24468,6 +24504,21 @@ func (e SubscriptionPlanType) Valid() bool {
 	}
 }
 
+// Defines values for SubscriptionPriceRelationshipsAdditionalPriceTiersDataType.
+const (
+	SubscriptionPriceRelationshipsAdditionalPriceTiersDataTypeSubscriptionPriceTiers SubscriptionPriceRelationshipsAdditionalPriceTiersDataType = "subscriptionPriceTiers"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceRelationshipsAdditionalPriceTiersDataType enum.
+func (e SubscriptionPriceRelationshipsAdditionalPriceTiersDataType) Valid() bool {
+	switch e {
+	case SubscriptionPriceRelationshipsAdditionalPriceTiersDataTypeSubscriptionPriceTiers:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SubscriptionPriceRelationshipsSubscriptionPricePointDataType.
 const (
 	SubscriptionPriceRelationshipsSubscriptionPricePointDataTypeSubscriptionPricePoints SubscriptionPriceRelationshipsSubscriptionPricePointDataType = "subscriptionPricePoints"
@@ -24507,6 +24558,90 @@ const (
 func (e SubscriptionPriceType) Valid() bool {
 	switch e {
 	case SubscriptionPriceTypeSubscriptionPrices:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPriceChangePreviewAttributesChangeResultsChangeType.
+const (
+	SubscriptionPriceChangePreviewAttributesChangeResultsChangeTypeDECREASENOTPRESERVABLE SubscriptionPriceChangePreviewAttributesChangeResultsChangeType = "DECREASE_NOT_PRESERVABLE"
+	SubscriptionPriceChangePreviewAttributesChangeResultsChangeTypeINCREASEPRESERVABLE    SubscriptionPriceChangePreviewAttributesChangeResultsChangeType = "INCREASE_PRESERVABLE"
+	SubscriptionPriceChangePreviewAttributesChangeResultsChangeTypeMIXEDNOTPRESERVABLE    SubscriptionPriceChangePreviewAttributesChangeResultsChangeType = "MIXED_NOT_PRESERVABLE"
+	SubscriptionPriceChangePreviewAttributesChangeResultsChangeTypeNOCHANGE               SubscriptionPriceChangePreviewAttributesChangeResultsChangeType = "NO_CHANGE"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceChangePreviewAttributesChangeResultsChangeType enum.
+func (e SubscriptionPriceChangePreviewAttributesChangeResultsChangeType) Valid() bool {
+	switch e {
+	case SubscriptionPriceChangePreviewAttributesChangeResultsChangeTypeDECREASENOTPRESERVABLE:
+		return true
+	case SubscriptionPriceChangePreviewAttributesChangeResultsChangeTypeINCREASEPRESERVABLE:
+		return true
+	case SubscriptionPriceChangePreviewAttributesChangeResultsChangeTypeMIXEDNOTPRESERVABLE:
+		return true
+	case SubscriptionPriceChangePreviewAttributesChangeResultsChangeTypeNOCHANGE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPriceChangePreviewType.
+const (
+	SubscriptionPriceChangePreviewTypeSubscriptionPriceChangePreviews SubscriptionPriceChangePreviewType = "subscriptionPriceChangePreviews"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceChangePreviewType enum.
+func (e SubscriptionPriceChangePreviewType) Valid() bool {
+	switch e {
+	case SubscriptionPriceChangePreviewTypeSubscriptionPriceChangePreviews:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPriceChangePreviewCreateRequestDataRelationshipsSubscriptionDataType.
+const (
+	SubscriptionPriceChangePreviewCreateRequestDataRelationshipsSubscriptionDataTypeSubscriptions SubscriptionPriceChangePreviewCreateRequestDataRelationshipsSubscriptionDataType = "subscriptions"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceChangePreviewCreateRequestDataRelationshipsSubscriptionDataType enum.
+func (e SubscriptionPriceChangePreviewCreateRequestDataRelationshipsSubscriptionDataType) Valid() bool {
+	switch e {
+	case SubscriptionPriceChangePreviewCreateRequestDataRelationshipsSubscriptionDataTypeSubscriptions:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPriceChangePreviewCreateRequestDataType.
+const (
+	SubscriptionPriceChangePreviewCreateRequestDataTypeSubscriptionPriceChangePreviews SubscriptionPriceChangePreviewCreateRequestDataType = "subscriptionPriceChangePreviews"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceChangePreviewCreateRequestDataType enum.
+func (e SubscriptionPriceChangePreviewCreateRequestDataType) Valid() bool {
+	switch e {
+	case SubscriptionPriceChangePreviewCreateRequestDataTypeSubscriptionPriceChangePreviews:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPriceCreateRequestDataRelationshipsAdditionalPriceTiersDataType.
+const (
+	SubscriptionPriceCreateRequestDataRelationshipsAdditionalPriceTiersDataTypeSubscriptionPriceTiers SubscriptionPriceCreateRequestDataRelationshipsAdditionalPriceTiersDataType = "subscriptionPriceTiers"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceCreateRequestDataRelationshipsAdditionalPriceTiersDataType enum.
+func (e SubscriptionPriceCreateRequestDataRelationshipsAdditionalPriceTiersDataType) Valid() bool {
+	switch e {
+	case SubscriptionPriceCreateRequestDataRelationshipsAdditionalPriceTiersDataTypeSubscriptionPriceTiers:
 		return true
 	default:
 		return false
@@ -24567,6 +24702,21 @@ const (
 func (e SubscriptionPriceCreateRequestDataType) Valid() bool {
 	switch e {
 	case SubscriptionPriceCreateRequestDataTypeSubscriptionPrices:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPriceInlineCreateRelationshipsAdditionalPriceTiersDataType.
+const (
+	SubscriptionPriceInlineCreateRelationshipsAdditionalPriceTiersDataTypeSubscriptionPriceTiers SubscriptionPriceInlineCreateRelationshipsAdditionalPriceTiersDataType = "subscriptionPriceTiers"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceInlineCreateRelationshipsAdditionalPriceTiersDataType enum.
+func (e SubscriptionPriceInlineCreateRelationshipsAdditionalPriceTiersDataType) Valid() bool {
+	switch e {
+	case SubscriptionPriceInlineCreateRelationshipsAdditionalPriceTiersDataTypeSubscriptionPriceTiers:
 		return true
 	default:
 		return false
@@ -24672,6 +24822,141 @@ const (
 func (e SubscriptionPricePointInlineCreateType) Valid() bool {
 	switch e {
 	case SubscriptionPricePointInlineCreateTypeSubscriptionPricePoints:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPriceTierRelationshipsSubscriptionPricePointDataType.
+const (
+	SubscriptionPriceTierRelationshipsSubscriptionPricePointDataTypeSubscriptionPricePoints SubscriptionPriceTierRelationshipsSubscriptionPricePointDataType = "subscriptionPricePoints"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceTierRelationshipsSubscriptionPricePointDataType enum.
+func (e SubscriptionPriceTierRelationshipsSubscriptionPricePointDataType) Valid() bool {
+	switch e {
+	case SubscriptionPriceTierRelationshipsSubscriptionPricePointDataTypeSubscriptionPricePoints:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPriceTierType.
+const (
+	SubscriptionPriceTierTypeSubscriptionPriceTiers SubscriptionPriceTierType = "subscriptionPriceTiers"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceTierType enum.
+func (e SubscriptionPriceTierType) Valid() bool {
+	switch e {
+	case SubscriptionPriceTierTypeSubscriptionPriceTiers:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPriceTierEqualizationRelationshipsPriceTierPricePointsDataType.
+const (
+	SubscriptionPriceTierEqualizationRelationshipsPriceTierPricePointsDataTypeSubscriptionPricePoints SubscriptionPriceTierEqualizationRelationshipsPriceTierPricePointsDataType = "subscriptionPricePoints"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceTierEqualizationRelationshipsPriceTierPricePointsDataType enum.
+func (e SubscriptionPriceTierEqualizationRelationshipsPriceTierPricePointsDataType) Valid() bool {
+	switch e {
+	case SubscriptionPriceTierEqualizationRelationshipsPriceTierPricePointsDataTypeSubscriptionPricePoints:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPriceTierEqualizationType.
+const (
+	SubscriptionPriceTierEqualizationTypeSubscriptionPriceTierEqualizations SubscriptionPriceTierEqualizationType = "subscriptionPriceTierEqualizations"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceTierEqualizationType enum.
+func (e SubscriptionPriceTierEqualizationType) Valid() bool {
+	switch e {
+	case SubscriptionPriceTierEqualizationTypeSubscriptionPriceTierEqualizations:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPriceTierEqualizationCreateRequestDataRelationshipsBasePricePointDataType.
+const (
+	SubscriptionPriceTierEqualizationCreateRequestDataRelationshipsBasePricePointDataTypeSubscriptionPricePoints SubscriptionPriceTierEqualizationCreateRequestDataRelationshipsBasePricePointDataType = "subscriptionPricePoints"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceTierEqualizationCreateRequestDataRelationshipsBasePricePointDataType enum.
+func (e SubscriptionPriceTierEqualizationCreateRequestDataRelationshipsBasePricePointDataType) Valid() bool {
+	switch e {
+	case SubscriptionPriceTierEqualizationCreateRequestDataRelationshipsBasePricePointDataTypeSubscriptionPricePoints:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPriceTierEqualizationCreateRequestDataRelationshipsSubscriptionDataType.
+const (
+	SubscriptionPriceTierEqualizationCreateRequestDataRelationshipsSubscriptionDataTypeSubscriptions SubscriptionPriceTierEqualizationCreateRequestDataRelationshipsSubscriptionDataType = "subscriptions"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceTierEqualizationCreateRequestDataRelationshipsSubscriptionDataType enum.
+func (e SubscriptionPriceTierEqualizationCreateRequestDataRelationshipsSubscriptionDataType) Valid() bool {
+	switch e {
+	case SubscriptionPriceTierEqualizationCreateRequestDataRelationshipsSubscriptionDataTypeSubscriptions:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPriceTierEqualizationCreateRequestDataType.
+const (
+	SubscriptionPriceTierEqualizationCreateRequestDataTypeSubscriptionPriceTierEqualizations SubscriptionPriceTierEqualizationCreateRequestDataType = "subscriptionPriceTierEqualizations"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceTierEqualizationCreateRequestDataType enum.
+func (e SubscriptionPriceTierEqualizationCreateRequestDataType) Valid() bool {
+	switch e {
+	case SubscriptionPriceTierEqualizationCreateRequestDataTypeSubscriptionPriceTierEqualizations:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPriceTierInlineCreateRelationshipsSubscriptionPricePointDataType.
+const (
+	SubscriptionPriceTierInlineCreateRelationshipsSubscriptionPricePointDataTypeSubscriptionPricePoints SubscriptionPriceTierInlineCreateRelationshipsSubscriptionPricePointDataType = "subscriptionPricePoints"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceTierInlineCreateRelationshipsSubscriptionPricePointDataType enum.
+func (e SubscriptionPriceTierInlineCreateRelationshipsSubscriptionPricePointDataType) Valid() bool {
+	switch e {
+	case SubscriptionPriceTierInlineCreateRelationshipsSubscriptionPricePointDataTypeSubscriptionPricePoints:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPriceTierInlineCreateType.
+const (
+	SubscriptionPriceTierInlineCreateTypeSubscriptionPriceTiers SubscriptionPriceTierInlineCreateType = "subscriptionPriceTiers"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceTierInlineCreateType enum.
+func (e SubscriptionPriceTierInlineCreateType) Valid() bool {
+	switch e {
+	case SubscriptionPriceTierInlineCreateTypeSubscriptionPriceTiers:
 		return true
 	default:
 		return false
@@ -31319,6 +31604,7 @@ const (
 	AppCustomProductPagesGetInstanceParamsFieldsAppsEndUserLicenseAgreement                AppCustomProductPagesGetInstanceParamsFieldsApps = "endUserLicenseAgreement"
 	AppCustomProductPagesGetInstanceParamsFieldsAppsGameCenterDetail                       AppCustomProductPagesGetInstanceParamsFieldsApps = "gameCenterDetail"
 	AppCustomProductPagesGetInstanceParamsFieldsAppsGameCenterEnabledVersions              AppCustomProductPagesGetInstanceParamsFieldsApps = "gameCenterEnabledVersions"
+	AppCustomProductPagesGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode            AppCustomProductPagesGetInstanceParamsFieldsApps = "groupPurchaseInvitationMode"
 	AppCustomProductPagesGetInstanceParamsFieldsAppsInAppPurchases                         AppCustomProductPagesGetInstanceParamsFieldsApps = "inAppPurchases"
 	AppCustomProductPagesGetInstanceParamsFieldsAppsInAppPurchasesV2                       AppCustomProductPagesGetInstanceParamsFieldsApps = "inAppPurchasesV2"
 	AppCustomProductPagesGetInstanceParamsFieldsAppsIsOrEverWasMadeForKids                 AppCustomProductPagesGetInstanceParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -31417,6 +31703,8 @@ func (e AppCustomProductPagesGetInstanceParamsFieldsApps) Valid() bool {
 	case AppCustomProductPagesGetInstanceParamsFieldsAppsGameCenterDetail:
 		return true
 	case AppCustomProductPagesGetInstanceParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case AppCustomProductPagesGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case AppCustomProductPagesGetInstanceParamsFieldsAppsInAppPurchases:
 		return true
@@ -31787,6 +32075,7 @@ const (
 	AppEncryptionDeclarationsGetInstanceParamsFieldsAppsEndUserLicenseAgreement                AppEncryptionDeclarationsGetInstanceParamsFieldsApps = "endUserLicenseAgreement"
 	AppEncryptionDeclarationsGetInstanceParamsFieldsAppsGameCenterDetail                       AppEncryptionDeclarationsGetInstanceParamsFieldsApps = "gameCenterDetail"
 	AppEncryptionDeclarationsGetInstanceParamsFieldsAppsGameCenterEnabledVersions              AppEncryptionDeclarationsGetInstanceParamsFieldsApps = "gameCenterEnabledVersions"
+	AppEncryptionDeclarationsGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode            AppEncryptionDeclarationsGetInstanceParamsFieldsApps = "groupPurchaseInvitationMode"
 	AppEncryptionDeclarationsGetInstanceParamsFieldsAppsInAppPurchases                         AppEncryptionDeclarationsGetInstanceParamsFieldsApps = "inAppPurchases"
 	AppEncryptionDeclarationsGetInstanceParamsFieldsAppsInAppPurchasesV2                       AppEncryptionDeclarationsGetInstanceParamsFieldsApps = "inAppPurchasesV2"
 	AppEncryptionDeclarationsGetInstanceParamsFieldsAppsIsOrEverWasMadeForKids                 AppEncryptionDeclarationsGetInstanceParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -31885,6 +32174,8 @@ func (e AppEncryptionDeclarationsGetInstanceParamsFieldsApps) Valid() bool {
 	case AppEncryptionDeclarationsGetInstanceParamsFieldsAppsGameCenterDetail:
 		return true
 	case AppEncryptionDeclarationsGetInstanceParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case AppEncryptionDeclarationsGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case AppEncryptionDeclarationsGetInstanceParamsFieldsAppsInAppPurchases:
 		return true
@@ -32663,6 +32954,7 @@ const (
 	AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsAgeRatingOverrideV2                         AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarations = "ageRatingOverrideV2"
 	AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsAlcoholTobaccoOrDrugUseOrReferences         AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarations = "alcoholTobaccoOrDrugUseOrReferences"
 	AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsContests                                    AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarations = "contests"
+	AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsDatingAndRelationships                      AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarations = "datingAndRelationships"
 	AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsDeveloperAgeRatingInfoUrl                   AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarations = "developerAgeRatingInfoUrl"
 	AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsGambling                                    AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarations = "gambling"
 	AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsGamblingSimulated                           AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarations = "gamblingSimulated"
@@ -32680,6 +32972,7 @@ const (
 	AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsProfanityOrCrudeHumor                       AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarations = "profanityOrCrudeHumor"
 	AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsSexualContentGraphicAndNudity               AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarations = "sexualContentGraphicAndNudity"
 	AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsSexualContentOrNudity                       AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarations = "sexualContentOrNudity"
+	AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsSharedLocation                              AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarations = "sharedLocation"
 	AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsSocialMedia                                 AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarations = "socialMedia"
 	AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsSocialMediaAgeRestricted                    AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarations = "socialMediaAgeRestricted"
 	AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsUnrestrictedWebAccess                       AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarations = "unrestrictedWebAccess"
@@ -32703,6 +32996,8 @@ func (e AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarat
 	case AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsAlcoholTobaccoOrDrugUseOrReferences:
 		return true
 	case AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsContests:
+		return true
+	case AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsDatingAndRelationships:
 		return true
 	case AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsDeveloperAgeRatingInfoUrl:
 		return true
@@ -32737,6 +33032,8 @@ func (e AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarat
 	case AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsSexualContentGraphicAndNudity:
 		return true
 	case AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsSexualContentOrNudity:
+		return true
+	case AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsSharedLocation:
 		return true
 	case AppInfosAgeRatingDeclarationGetToOneRelatedParamsFieldsAgeRatingDeclarationsSocialMedia:
 		return true
@@ -35771,6 +36068,7 @@ const (
 	AppStoreVersionsGetInstanceParamsFieldsAppsEndUserLicenseAgreement                AppStoreVersionsGetInstanceParamsFieldsApps = "endUserLicenseAgreement"
 	AppStoreVersionsGetInstanceParamsFieldsAppsGameCenterDetail                       AppStoreVersionsGetInstanceParamsFieldsApps = "gameCenterDetail"
 	AppStoreVersionsGetInstanceParamsFieldsAppsGameCenterEnabledVersions              AppStoreVersionsGetInstanceParamsFieldsApps = "gameCenterEnabledVersions"
+	AppStoreVersionsGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode            AppStoreVersionsGetInstanceParamsFieldsApps = "groupPurchaseInvitationMode"
 	AppStoreVersionsGetInstanceParamsFieldsAppsInAppPurchases                         AppStoreVersionsGetInstanceParamsFieldsApps = "inAppPurchases"
 	AppStoreVersionsGetInstanceParamsFieldsAppsInAppPurchasesV2                       AppStoreVersionsGetInstanceParamsFieldsApps = "inAppPurchasesV2"
 	AppStoreVersionsGetInstanceParamsFieldsAppsIsOrEverWasMadeForKids                 AppStoreVersionsGetInstanceParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -35869,6 +36167,8 @@ func (e AppStoreVersionsGetInstanceParamsFieldsApps) Valid() bool {
 	case AppStoreVersionsGetInstanceParamsFieldsAppsGameCenterDetail:
 		return true
 	case AppStoreVersionsGetInstanceParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case AppStoreVersionsGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case AppStoreVersionsGetInstanceParamsFieldsAppsInAppPurchases:
 		return true
@@ -37394,6 +37694,7 @@ const (
 	AppsGetCollectionParamsFieldsAppsEndUserLicenseAgreement                AppsGetCollectionParamsFieldsApps = "endUserLicenseAgreement"
 	AppsGetCollectionParamsFieldsAppsGameCenterDetail                       AppsGetCollectionParamsFieldsApps = "gameCenterDetail"
 	AppsGetCollectionParamsFieldsAppsGameCenterEnabledVersions              AppsGetCollectionParamsFieldsApps = "gameCenterEnabledVersions"
+	AppsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode            AppsGetCollectionParamsFieldsApps = "groupPurchaseInvitationMode"
 	AppsGetCollectionParamsFieldsAppsInAppPurchases                         AppsGetCollectionParamsFieldsApps = "inAppPurchases"
 	AppsGetCollectionParamsFieldsAppsInAppPurchasesV2                       AppsGetCollectionParamsFieldsApps = "inAppPurchasesV2"
 	AppsGetCollectionParamsFieldsAppsIsOrEverWasMadeForKids                 AppsGetCollectionParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -37492,6 +37793,8 @@ func (e AppsGetCollectionParamsFieldsApps) Valid() bool {
 	case AppsGetCollectionParamsFieldsAppsGameCenterDetail:
 		return true
 	case AppsGetCollectionParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case AppsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case AppsGetCollectionParamsFieldsAppsInAppPurchases:
 		return true
@@ -38705,6 +39008,7 @@ const (
 	AppsGetInstanceParamsFieldsAppsEndUserLicenseAgreement                AppsGetInstanceParamsFieldsApps = "endUserLicenseAgreement"
 	AppsGetInstanceParamsFieldsAppsGameCenterDetail                       AppsGetInstanceParamsFieldsApps = "gameCenterDetail"
 	AppsGetInstanceParamsFieldsAppsGameCenterEnabledVersions              AppsGetInstanceParamsFieldsApps = "gameCenterEnabledVersions"
+	AppsGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode            AppsGetInstanceParamsFieldsApps = "groupPurchaseInvitationMode"
 	AppsGetInstanceParamsFieldsAppsInAppPurchases                         AppsGetInstanceParamsFieldsApps = "inAppPurchases"
 	AppsGetInstanceParamsFieldsAppsInAppPurchasesV2                       AppsGetInstanceParamsFieldsApps = "inAppPurchasesV2"
 	AppsGetInstanceParamsFieldsAppsIsOrEverWasMadeForKids                 AppsGetInstanceParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -38803,6 +39107,8 @@ func (e AppsGetInstanceParamsFieldsApps) Valid() bool {
 	case AppsGetInstanceParamsFieldsAppsGameCenterDetail:
 		return true
 	case AppsGetInstanceParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case AppsGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case AppsGetInstanceParamsFieldsAppsInAppPurchases:
 		return true
@@ -40193,6 +40499,7 @@ const (
 	AppsAppClipsGetToManyRelatedParamsFieldsAppsEndUserLicenseAgreement                AppsAppClipsGetToManyRelatedParamsFieldsApps = "endUserLicenseAgreement"
 	AppsAppClipsGetToManyRelatedParamsFieldsAppsGameCenterDetail                       AppsAppClipsGetToManyRelatedParamsFieldsApps = "gameCenterDetail"
 	AppsAppClipsGetToManyRelatedParamsFieldsAppsGameCenterEnabledVersions              AppsAppClipsGetToManyRelatedParamsFieldsApps = "gameCenterEnabledVersions"
+	AppsAppClipsGetToManyRelatedParamsFieldsAppsGroupPurchaseInvitationMode            AppsAppClipsGetToManyRelatedParamsFieldsApps = "groupPurchaseInvitationMode"
 	AppsAppClipsGetToManyRelatedParamsFieldsAppsInAppPurchases                         AppsAppClipsGetToManyRelatedParamsFieldsApps = "inAppPurchases"
 	AppsAppClipsGetToManyRelatedParamsFieldsAppsInAppPurchasesV2                       AppsAppClipsGetToManyRelatedParamsFieldsApps = "inAppPurchasesV2"
 	AppsAppClipsGetToManyRelatedParamsFieldsAppsIsOrEverWasMadeForKids                 AppsAppClipsGetToManyRelatedParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -40291,6 +40598,8 @@ func (e AppsAppClipsGetToManyRelatedParamsFieldsApps) Valid() bool {
 	case AppsAppClipsGetToManyRelatedParamsFieldsAppsGameCenterDetail:
 		return true
 	case AppsAppClipsGetToManyRelatedParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case AppsAppClipsGetToManyRelatedParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case AppsAppClipsGetToManyRelatedParamsFieldsAppsInAppPurchases:
 		return true
@@ -40451,6 +40760,7 @@ const (
 	AppsAppCustomProductPagesGetToManyRelatedParamsFieldsAppsEndUserLicenseAgreement                AppsAppCustomProductPagesGetToManyRelatedParamsFieldsApps = "endUserLicenseAgreement"
 	AppsAppCustomProductPagesGetToManyRelatedParamsFieldsAppsGameCenterDetail                       AppsAppCustomProductPagesGetToManyRelatedParamsFieldsApps = "gameCenterDetail"
 	AppsAppCustomProductPagesGetToManyRelatedParamsFieldsAppsGameCenterEnabledVersions              AppsAppCustomProductPagesGetToManyRelatedParamsFieldsApps = "gameCenterEnabledVersions"
+	AppsAppCustomProductPagesGetToManyRelatedParamsFieldsAppsGroupPurchaseInvitationMode            AppsAppCustomProductPagesGetToManyRelatedParamsFieldsApps = "groupPurchaseInvitationMode"
 	AppsAppCustomProductPagesGetToManyRelatedParamsFieldsAppsInAppPurchases                         AppsAppCustomProductPagesGetToManyRelatedParamsFieldsApps = "inAppPurchases"
 	AppsAppCustomProductPagesGetToManyRelatedParamsFieldsAppsInAppPurchasesV2                       AppsAppCustomProductPagesGetToManyRelatedParamsFieldsApps = "inAppPurchasesV2"
 	AppsAppCustomProductPagesGetToManyRelatedParamsFieldsAppsIsOrEverWasMadeForKids                 AppsAppCustomProductPagesGetToManyRelatedParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -40549,6 +40859,8 @@ func (e AppsAppCustomProductPagesGetToManyRelatedParamsFieldsApps) Valid() bool 
 	case AppsAppCustomProductPagesGetToManyRelatedParamsFieldsAppsGameCenterDetail:
 		return true
 	case AppsAppCustomProductPagesGetToManyRelatedParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case AppsAppCustomProductPagesGetToManyRelatedParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case AppsAppCustomProductPagesGetToManyRelatedParamsFieldsAppsInAppPurchases:
 		return true
@@ -40886,6 +41198,7 @@ const (
 	AppsAppInfosGetToManyRelatedParamsFieldsAppsEndUserLicenseAgreement                AppsAppInfosGetToManyRelatedParamsFieldsApps = "endUserLicenseAgreement"
 	AppsAppInfosGetToManyRelatedParamsFieldsAppsGameCenterDetail                       AppsAppInfosGetToManyRelatedParamsFieldsApps = "gameCenterDetail"
 	AppsAppInfosGetToManyRelatedParamsFieldsAppsGameCenterEnabledVersions              AppsAppInfosGetToManyRelatedParamsFieldsApps = "gameCenterEnabledVersions"
+	AppsAppInfosGetToManyRelatedParamsFieldsAppsGroupPurchaseInvitationMode            AppsAppInfosGetToManyRelatedParamsFieldsApps = "groupPurchaseInvitationMode"
 	AppsAppInfosGetToManyRelatedParamsFieldsAppsInAppPurchases                         AppsAppInfosGetToManyRelatedParamsFieldsApps = "inAppPurchases"
 	AppsAppInfosGetToManyRelatedParamsFieldsAppsInAppPurchasesV2                       AppsAppInfosGetToManyRelatedParamsFieldsApps = "inAppPurchasesV2"
 	AppsAppInfosGetToManyRelatedParamsFieldsAppsIsOrEverWasMadeForKids                 AppsAppInfosGetToManyRelatedParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -40985,6 +41298,8 @@ func (e AppsAppInfosGetToManyRelatedParamsFieldsApps) Valid() bool {
 		return true
 	case AppsAppInfosGetToManyRelatedParamsFieldsAppsGameCenterEnabledVersions:
 		return true
+	case AppsAppInfosGetToManyRelatedParamsFieldsAppsGroupPurchaseInvitationMode:
+		return true
 	case AppsAppInfosGetToManyRelatedParamsFieldsAppsInAppPurchases:
 		return true
 	case AppsAppInfosGetToManyRelatedParamsFieldsAppsInAppPurchasesV2:
@@ -41042,6 +41357,7 @@ const (
 	AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsAgeRatingOverrideV2                         AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarations = "ageRatingOverrideV2"
 	AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsAlcoholTobaccoOrDrugUseOrReferences         AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarations = "alcoholTobaccoOrDrugUseOrReferences"
 	AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsContests                                    AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarations = "contests"
+	AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsDatingAndRelationships                      AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarations = "datingAndRelationships"
 	AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsDeveloperAgeRatingInfoUrl                   AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarations = "developerAgeRatingInfoUrl"
 	AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsGambling                                    AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarations = "gambling"
 	AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsGamblingSimulated                           AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarations = "gamblingSimulated"
@@ -41059,6 +41375,7 @@ const (
 	AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsProfanityOrCrudeHumor                       AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarations = "profanityOrCrudeHumor"
 	AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsSexualContentGraphicAndNudity               AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarations = "sexualContentGraphicAndNudity"
 	AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsSexualContentOrNudity                       AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarations = "sexualContentOrNudity"
+	AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsSharedLocation                              AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarations = "sharedLocation"
 	AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsSocialMedia                                 AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarations = "socialMedia"
 	AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsSocialMediaAgeRestricted                    AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarations = "socialMediaAgeRestricted"
 	AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsUnrestrictedWebAccess                       AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarations = "unrestrictedWebAccess"
@@ -41082,6 +41399,8 @@ func (e AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarations) Valid() b
 	case AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsAlcoholTobaccoOrDrugUseOrReferences:
 		return true
 	case AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsContests:
+		return true
+	case AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsDatingAndRelationships:
 		return true
 	case AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsDeveloperAgeRatingInfoUrl:
 		return true
@@ -41116,6 +41435,8 @@ func (e AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarations) Valid() b
 	case AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsSexualContentGraphicAndNudity:
 		return true
 	case AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsSexualContentOrNudity:
+		return true
+	case AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsSharedLocation:
 		return true
 	case AppsAppInfosGetToManyRelatedParamsFieldsAgeRatingDeclarationsSocialMedia:
 		return true
@@ -41294,6 +41615,7 @@ const (
 	AppsAppPricePointsGetToManyRelatedParamsFieldsAppsEndUserLicenseAgreement                AppsAppPricePointsGetToManyRelatedParamsFieldsApps = "endUserLicenseAgreement"
 	AppsAppPricePointsGetToManyRelatedParamsFieldsAppsGameCenterDetail                       AppsAppPricePointsGetToManyRelatedParamsFieldsApps = "gameCenterDetail"
 	AppsAppPricePointsGetToManyRelatedParamsFieldsAppsGameCenterEnabledVersions              AppsAppPricePointsGetToManyRelatedParamsFieldsApps = "gameCenterEnabledVersions"
+	AppsAppPricePointsGetToManyRelatedParamsFieldsAppsGroupPurchaseInvitationMode            AppsAppPricePointsGetToManyRelatedParamsFieldsApps = "groupPurchaseInvitationMode"
 	AppsAppPricePointsGetToManyRelatedParamsFieldsAppsInAppPurchases                         AppsAppPricePointsGetToManyRelatedParamsFieldsApps = "inAppPurchases"
 	AppsAppPricePointsGetToManyRelatedParamsFieldsAppsInAppPurchasesV2                       AppsAppPricePointsGetToManyRelatedParamsFieldsApps = "inAppPurchasesV2"
 	AppsAppPricePointsGetToManyRelatedParamsFieldsAppsIsOrEverWasMadeForKids                 AppsAppPricePointsGetToManyRelatedParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -41392,6 +41714,8 @@ func (e AppsAppPricePointsGetToManyRelatedParamsFieldsApps) Valid() bool {
 	case AppsAppPricePointsGetToManyRelatedParamsFieldsAppsGameCenterDetail:
 		return true
 	case AppsAppPricePointsGetToManyRelatedParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case AppsAppPricePointsGetToManyRelatedParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case AppsAppPricePointsGetToManyRelatedParamsFieldsAppsInAppPurchases:
 		return true
@@ -41537,6 +41861,7 @@ const (
 	AppsAppPriceScheduleGetToOneRelatedParamsFieldsAppsEndUserLicenseAgreement                AppsAppPriceScheduleGetToOneRelatedParamsFieldsApps = "endUserLicenseAgreement"
 	AppsAppPriceScheduleGetToOneRelatedParamsFieldsAppsGameCenterDetail                       AppsAppPriceScheduleGetToOneRelatedParamsFieldsApps = "gameCenterDetail"
 	AppsAppPriceScheduleGetToOneRelatedParamsFieldsAppsGameCenterEnabledVersions              AppsAppPriceScheduleGetToOneRelatedParamsFieldsApps = "gameCenterEnabledVersions"
+	AppsAppPriceScheduleGetToOneRelatedParamsFieldsAppsGroupPurchaseInvitationMode            AppsAppPriceScheduleGetToOneRelatedParamsFieldsApps = "groupPurchaseInvitationMode"
 	AppsAppPriceScheduleGetToOneRelatedParamsFieldsAppsInAppPurchases                         AppsAppPriceScheduleGetToOneRelatedParamsFieldsApps = "inAppPurchases"
 	AppsAppPriceScheduleGetToOneRelatedParamsFieldsAppsInAppPurchasesV2                       AppsAppPriceScheduleGetToOneRelatedParamsFieldsApps = "inAppPurchasesV2"
 	AppsAppPriceScheduleGetToOneRelatedParamsFieldsAppsIsOrEverWasMadeForKids                 AppsAppPriceScheduleGetToOneRelatedParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -41635,6 +41960,8 @@ func (e AppsAppPriceScheduleGetToOneRelatedParamsFieldsApps) Valid() bool {
 	case AppsAppPriceScheduleGetToOneRelatedParamsFieldsAppsGameCenterDetail:
 		return true
 	case AppsAppPriceScheduleGetToOneRelatedParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case AppsAppPriceScheduleGetToOneRelatedParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case AppsAppPriceScheduleGetToOneRelatedParamsFieldsAppsInAppPurchases:
 		return true
@@ -41873,6 +42200,7 @@ const (
 	AppsAppStoreVersionExperimentsV2GetToManyRelatedParamsFieldsAppsEndUserLicenseAgreement                AppsAppStoreVersionExperimentsV2GetToManyRelatedParamsFieldsApps = "endUserLicenseAgreement"
 	AppsAppStoreVersionExperimentsV2GetToManyRelatedParamsFieldsAppsGameCenterDetail                       AppsAppStoreVersionExperimentsV2GetToManyRelatedParamsFieldsApps = "gameCenterDetail"
 	AppsAppStoreVersionExperimentsV2GetToManyRelatedParamsFieldsAppsGameCenterEnabledVersions              AppsAppStoreVersionExperimentsV2GetToManyRelatedParamsFieldsApps = "gameCenterEnabledVersions"
+	AppsAppStoreVersionExperimentsV2GetToManyRelatedParamsFieldsAppsGroupPurchaseInvitationMode            AppsAppStoreVersionExperimentsV2GetToManyRelatedParamsFieldsApps = "groupPurchaseInvitationMode"
 	AppsAppStoreVersionExperimentsV2GetToManyRelatedParamsFieldsAppsInAppPurchases                         AppsAppStoreVersionExperimentsV2GetToManyRelatedParamsFieldsApps = "inAppPurchases"
 	AppsAppStoreVersionExperimentsV2GetToManyRelatedParamsFieldsAppsInAppPurchasesV2                       AppsAppStoreVersionExperimentsV2GetToManyRelatedParamsFieldsApps = "inAppPurchasesV2"
 	AppsAppStoreVersionExperimentsV2GetToManyRelatedParamsFieldsAppsIsOrEverWasMadeForKids                 AppsAppStoreVersionExperimentsV2GetToManyRelatedParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -41971,6 +42299,8 @@ func (e AppsAppStoreVersionExperimentsV2GetToManyRelatedParamsFieldsApps) Valid(
 	case AppsAppStoreVersionExperimentsV2GetToManyRelatedParamsFieldsAppsGameCenterDetail:
 		return true
 	case AppsAppStoreVersionExperimentsV2GetToManyRelatedParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case AppsAppStoreVersionExperimentsV2GetToManyRelatedParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case AppsAppStoreVersionExperimentsV2GetToManyRelatedParamsFieldsAppsInAppPurchases:
 		return true
@@ -42437,6 +42767,7 @@ const (
 	AppsAppStoreVersionsGetToManyRelatedParamsFieldsAppsEndUserLicenseAgreement                AppsAppStoreVersionsGetToManyRelatedParamsFieldsApps = "endUserLicenseAgreement"
 	AppsAppStoreVersionsGetToManyRelatedParamsFieldsAppsGameCenterDetail                       AppsAppStoreVersionsGetToManyRelatedParamsFieldsApps = "gameCenterDetail"
 	AppsAppStoreVersionsGetToManyRelatedParamsFieldsAppsGameCenterEnabledVersions              AppsAppStoreVersionsGetToManyRelatedParamsFieldsApps = "gameCenterEnabledVersions"
+	AppsAppStoreVersionsGetToManyRelatedParamsFieldsAppsGroupPurchaseInvitationMode            AppsAppStoreVersionsGetToManyRelatedParamsFieldsApps = "groupPurchaseInvitationMode"
 	AppsAppStoreVersionsGetToManyRelatedParamsFieldsAppsInAppPurchases                         AppsAppStoreVersionsGetToManyRelatedParamsFieldsApps = "inAppPurchases"
 	AppsAppStoreVersionsGetToManyRelatedParamsFieldsAppsInAppPurchasesV2                       AppsAppStoreVersionsGetToManyRelatedParamsFieldsApps = "inAppPurchasesV2"
 	AppsAppStoreVersionsGetToManyRelatedParamsFieldsAppsIsOrEverWasMadeForKids                 AppsAppStoreVersionsGetToManyRelatedParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -42535,6 +42866,8 @@ func (e AppsAppStoreVersionsGetToManyRelatedParamsFieldsApps) Valid() bool {
 	case AppsAppStoreVersionsGetToManyRelatedParamsFieldsAppsGameCenterDetail:
 		return true
 	case AppsAppStoreVersionsGetToManyRelatedParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case AppsAppStoreVersionsGetToManyRelatedParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case AppsAppStoreVersionsGetToManyRelatedParamsFieldsAppsInAppPurchases:
 		return true
@@ -43208,6 +43541,7 @@ const (
 	AppsBackgroundAssetsGetToManyRelatedParamsFieldsAppsEndUserLicenseAgreement                AppsBackgroundAssetsGetToManyRelatedParamsFieldsApps = "endUserLicenseAgreement"
 	AppsBackgroundAssetsGetToManyRelatedParamsFieldsAppsGameCenterDetail                       AppsBackgroundAssetsGetToManyRelatedParamsFieldsApps = "gameCenterDetail"
 	AppsBackgroundAssetsGetToManyRelatedParamsFieldsAppsGameCenterEnabledVersions              AppsBackgroundAssetsGetToManyRelatedParamsFieldsApps = "gameCenterEnabledVersions"
+	AppsBackgroundAssetsGetToManyRelatedParamsFieldsAppsGroupPurchaseInvitationMode            AppsBackgroundAssetsGetToManyRelatedParamsFieldsApps = "groupPurchaseInvitationMode"
 	AppsBackgroundAssetsGetToManyRelatedParamsFieldsAppsInAppPurchases                         AppsBackgroundAssetsGetToManyRelatedParamsFieldsApps = "inAppPurchases"
 	AppsBackgroundAssetsGetToManyRelatedParamsFieldsAppsInAppPurchasesV2                       AppsBackgroundAssetsGetToManyRelatedParamsFieldsApps = "inAppPurchasesV2"
 	AppsBackgroundAssetsGetToManyRelatedParamsFieldsAppsIsOrEverWasMadeForKids                 AppsBackgroundAssetsGetToManyRelatedParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -43306,6 +43640,8 @@ func (e AppsBackgroundAssetsGetToManyRelatedParamsFieldsApps) Valid() bool {
 	case AppsBackgroundAssetsGetToManyRelatedParamsFieldsAppsGameCenterDetail:
 		return true
 	case AppsBackgroundAssetsGetToManyRelatedParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case AppsBackgroundAssetsGetToManyRelatedParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case AppsBackgroundAssetsGetToManyRelatedParamsFieldsAppsInAppPurchases:
 		return true
@@ -43574,6 +43910,7 @@ const (
 	AppsGameCenterDetailGetToOneRelatedParamsFieldsAppsEndUserLicenseAgreement                AppsGameCenterDetailGetToOneRelatedParamsFieldsApps = "endUserLicenseAgreement"
 	AppsGameCenterDetailGetToOneRelatedParamsFieldsAppsGameCenterDetail                       AppsGameCenterDetailGetToOneRelatedParamsFieldsApps = "gameCenterDetail"
 	AppsGameCenterDetailGetToOneRelatedParamsFieldsAppsGameCenterEnabledVersions              AppsGameCenterDetailGetToOneRelatedParamsFieldsApps = "gameCenterEnabledVersions"
+	AppsGameCenterDetailGetToOneRelatedParamsFieldsAppsGroupPurchaseInvitationMode            AppsGameCenterDetailGetToOneRelatedParamsFieldsApps = "groupPurchaseInvitationMode"
 	AppsGameCenterDetailGetToOneRelatedParamsFieldsAppsInAppPurchases                         AppsGameCenterDetailGetToOneRelatedParamsFieldsApps = "inAppPurchases"
 	AppsGameCenterDetailGetToOneRelatedParamsFieldsAppsInAppPurchasesV2                       AppsGameCenterDetailGetToOneRelatedParamsFieldsApps = "inAppPurchasesV2"
 	AppsGameCenterDetailGetToOneRelatedParamsFieldsAppsIsOrEverWasMadeForKids                 AppsGameCenterDetailGetToOneRelatedParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -43672,6 +44009,8 @@ func (e AppsGameCenterDetailGetToOneRelatedParamsFieldsApps) Valid() bool {
 	case AppsGameCenterDetailGetToOneRelatedParamsFieldsAppsGameCenterDetail:
 		return true
 	case AppsGameCenterDetailGetToOneRelatedParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case AppsGameCenterDetailGetToOneRelatedParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case AppsGameCenterDetailGetToOneRelatedParamsFieldsAppsInAppPurchases:
 		return true
@@ -45470,6 +45809,7 @@ const (
 	AppsWebhooksGetToManyRelatedParamsFieldsAppsEndUserLicenseAgreement                AppsWebhooksGetToManyRelatedParamsFieldsApps = "endUserLicenseAgreement"
 	AppsWebhooksGetToManyRelatedParamsFieldsAppsGameCenterDetail                       AppsWebhooksGetToManyRelatedParamsFieldsApps = "gameCenterDetail"
 	AppsWebhooksGetToManyRelatedParamsFieldsAppsGameCenterEnabledVersions              AppsWebhooksGetToManyRelatedParamsFieldsApps = "gameCenterEnabledVersions"
+	AppsWebhooksGetToManyRelatedParamsFieldsAppsGroupPurchaseInvitationMode            AppsWebhooksGetToManyRelatedParamsFieldsApps = "groupPurchaseInvitationMode"
 	AppsWebhooksGetToManyRelatedParamsFieldsAppsInAppPurchases                         AppsWebhooksGetToManyRelatedParamsFieldsApps = "inAppPurchases"
 	AppsWebhooksGetToManyRelatedParamsFieldsAppsInAppPurchasesV2                       AppsWebhooksGetToManyRelatedParamsFieldsApps = "inAppPurchasesV2"
 	AppsWebhooksGetToManyRelatedParamsFieldsAppsIsOrEverWasMadeForKids                 AppsWebhooksGetToManyRelatedParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -45568,6 +45908,8 @@ func (e AppsWebhooksGetToManyRelatedParamsFieldsApps) Valid() bool {
 	case AppsWebhooksGetToManyRelatedParamsFieldsAppsGameCenterDetail:
 		return true
 	case AppsWebhooksGetToManyRelatedParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case AppsWebhooksGetToManyRelatedParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case AppsWebhooksGetToManyRelatedParamsFieldsAppsInAppPurchases:
 		return true
@@ -46208,6 +46550,7 @@ const (
 	BackgroundAssetsGetInstanceParamsFieldsAppsEndUserLicenseAgreement                BackgroundAssetsGetInstanceParamsFieldsApps = "endUserLicenseAgreement"
 	BackgroundAssetsGetInstanceParamsFieldsAppsGameCenterDetail                       BackgroundAssetsGetInstanceParamsFieldsApps = "gameCenterDetail"
 	BackgroundAssetsGetInstanceParamsFieldsAppsGameCenterEnabledVersions              BackgroundAssetsGetInstanceParamsFieldsApps = "gameCenterEnabledVersions"
+	BackgroundAssetsGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode            BackgroundAssetsGetInstanceParamsFieldsApps = "groupPurchaseInvitationMode"
 	BackgroundAssetsGetInstanceParamsFieldsAppsInAppPurchases                         BackgroundAssetsGetInstanceParamsFieldsApps = "inAppPurchases"
 	BackgroundAssetsGetInstanceParamsFieldsAppsInAppPurchasesV2                       BackgroundAssetsGetInstanceParamsFieldsApps = "inAppPurchasesV2"
 	BackgroundAssetsGetInstanceParamsFieldsAppsIsOrEverWasMadeForKids                 BackgroundAssetsGetInstanceParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -46306,6 +46649,8 @@ func (e BackgroundAssetsGetInstanceParamsFieldsApps) Valid() bool {
 	case BackgroundAssetsGetInstanceParamsFieldsAppsGameCenterDetail:
 		return true
 	case BackgroundAssetsGetInstanceParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case BackgroundAssetsGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case BackgroundAssetsGetInstanceParamsFieldsAppsInAppPurchases:
 		return true
@@ -46919,6 +47264,7 @@ const (
 	BetaAppLocalizationsGetInstanceParamsFieldsAppsEndUserLicenseAgreement                BetaAppLocalizationsGetInstanceParamsFieldsApps = "endUserLicenseAgreement"
 	BetaAppLocalizationsGetInstanceParamsFieldsAppsGameCenterDetail                       BetaAppLocalizationsGetInstanceParamsFieldsApps = "gameCenterDetail"
 	BetaAppLocalizationsGetInstanceParamsFieldsAppsGameCenterEnabledVersions              BetaAppLocalizationsGetInstanceParamsFieldsApps = "gameCenterEnabledVersions"
+	BetaAppLocalizationsGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode            BetaAppLocalizationsGetInstanceParamsFieldsApps = "groupPurchaseInvitationMode"
 	BetaAppLocalizationsGetInstanceParamsFieldsAppsInAppPurchases                         BetaAppLocalizationsGetInstanceParamsFieldsApps = "inAppPurchases"
 	BetaAppLocalizationsGetInstanceParamsFieldsAppsInAppPurchasesV2                       BetaAppLocalizationsGetInstanceParamsFieldsApps = "inAppPurchasesV2"
 	BetaAppLocalizationsGetInstanceParamsFieldsAppsIsOrEverWasMadeForKids                 BetaAppLocalizationsGetInstanceParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -47017,6 +47363,8 @@ func (e BetaAppLocalizationsGetInstanceParamsFieldsApps) Valid() bool {
 	case BetaAppLocalizationsGetInstanceParamsFieldsAppsGameCenterDetail:
 		return true
 	case BetaAppLocalizationsGetInstanceParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case BetaAppLocalizationsGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case BetaAppLocalizationsGetInstanceParamsFieldsAppsInAppPurchases:
 		return true
@@ -47159,6 +47507,7 @@ const (
 	BetaAppReviewDetailsGetCollectionParamsFieldsAppsEndUserLicenseAgreement                BetaAppReviewDetailsGetCollectionParamsFieldsApps = "endUserLicenseAgreement"
 	BetaAppReviewDetailsGetCollectionParamsFieldsAppsGameCenterDetail                       BetaAppReviewDetailsGetCollectionParamsFieldsApps = "gameCenterDetail"
 	BetaAppReviewDetailsGetCollectionParamsFieldsAppsGameCenterEnabledVersions              BetaAppReviewDetailsGetCollectionParamsFieldsApps = "gameCenterEnabledVersions"
+	BetaAppReviewDetailsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode            BetaAppReviewDetailsGetCollectionParamsFieldsApps = "groupPurchaseInvitationMode"
 	BetaAppReviewDetailsGetCollectionParamsFieldsAppsInAppPurchases                         BetaAppReviewDetailsGetCollectionParamsFieldsApps = "inAppPurchases"
 	BetaAppReviewDetailsGetCollectionParamsFieldsAppsInAppPurchasesV2                       BetaAppReviewDetailsGetCollectionParamsFieldsApps = "inAppPurchasesV2"
 	BetaAppReviewDetailsGetCollectionParamsFieldsAppsIsOrEverWasMadeForKids                 BetaAppReviewDetailsGetCollectionParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -47257,6 +47606,8 @@ func (e BetaAppReviewDetailsGetCollectionParamsFieldsApps) Valid() bool {
 	case BetaAppReviewDetailsGetCollectionParamsFieldsAppsGameCenterDetail:
 		return true
 	case BetaAppReviewDetailsGetCollectionParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case BetaAppReviewDetailsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case BetaAppReviewDetailsGetCollectionParamsFieldsAppsInAppPurchases:
 		return true
@@ -47585,6 +47936,7 @@ const (
 	BetaGroupsGetCollectionParamsFieldsAppsEndUserLicenseAgreement                BetaGroupsGetCollectionParamsFieldsApps = "endUserLicenseAgreement"
 	BetaGroupsGetCollectionParamsFieldsAppsGameCenterDetail                       BetaGroupsGetCollectionParamsFieldsApps = "gameCenterDetail"
 	BetaGroupsGetCollectionParamsFieldsAppsGameCenterEnabledVersions              BetaGroupsGetCollectionParamsFieldsApps = "gameCenterEnabledVersions"
+	BetaGroupsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode            BetaGroupsGetCollectionParamsFieldsApps = "groupPurchaseInvitationMode"
 	BetaGroupsGetCollectionParamsFieldsAppsInAppPurchases                         BetaGroupsGetCollectionParamsFieldsApps = "inAppPurchases"
 	BetaGroupsGetCollectionParamsFieldsAppsInAppPurchasesV2                       BetaGroupsGetCollectionParamsFieldsApps = "inAppPurchasesV2"
 	BetaGroupsGetCollectionParamsFieldsAppsIsOrEverWasMadeForKids                 BetaGroupsGetCollectionParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -47683,6 +48035,8 @@ func (e BetaGroupsGetCollectionParamsFieldsApps) Valid() bool {
 	case BetaGroupsGetCollectionParamsFieldsAppsGameCenterDetail:
 		return true
 	case BetaGroupsGetCollectionParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case BetaGroupsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case BetaGroupsGetCollectionParamsFieldsAppsInAppPurchases:
 		return true
@@ -48005,6 +48359,7 @@ const (
 	BetaGroupsGetInstanceParamsFieldsAppsEndUserLicenseAgreement                BetaGroupsGetInstanceParamsFieldsApps = "endUserLicenseAgreement"
 	BetaGroupsGetInstanceParamsFieldsAppsGameCenterDetail                       BetaGroupsGetInstanceParamsFieldsApps = "gameCenterDetail"
 	BetaGroupsGetInstanceParamsFieldsAppsGameCenterEnabledVersions              BetaGroupsGetInstanceParamsFieldsApps = "gameCenterEnabledVersions"
+	BetaGroupsGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode            BetaGroupsGetInstanceParamsFieldsApps = "groupPurchaseInvitationMode"
 	BetaGroupsGetInstanceParamsFieldsAppsInAppPurchases                         BetaGroupsGetInstanceParamsFieldsApps = "inAppPurchases"
 	BetaGroupsGetInstanceParamsFieldsAppsInAppPurchasesV2                       BetaGroupsGetInstanceParamsFieldsApps = "inAppPurchasesV2"
 	BetaGroupsGetInstanceParamsFieldsAppsIsOrEverWasMadeForKids                 BetaGroupsGetInstanceParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -48103,6 +48458,8 @@ func (e BetaGroupsGetInstanceParamsFieldsApps) Valid() bool {
 	case BetaGroupsGetInstanceParamsFieldsAppsGameCenterDetail:
 		return true
 	case BetaGroupsGetInstanceParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case BetaGroupsGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case BetaGroupsGetInstanceParamsFieldsAppsInAppPurchases:
 		return true
@@ -48398,6 +48755,7 @@ const (
 	BetaLicenseAgreementsGetCollectionParamsFieldsAppsEndUserLicenseAgreement                BetaLicenseAgreementsGetCollectionParamsFieldsApps = "endUserLicenseAgreement"
 	BetaLicenseAgreementsGetCollectionParamsFieldsAppsGameCenterDetail                       BetaLicenseAgreementsGetCollectionParamsFieldsApps = "gameCenterDetail"
 	BetaLicenseAgreementsGetCollectionParamsFieldsAppsGameCenterEnabledVersions              BetaLicenseAgreementsGetCollectionParamsFieldsApps = "gameCenterEnabledVersions"
+	BetaLicenseAgreementsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode            BetaLicenseAgreementsGetCollectionParamsFieldsApps = "groupPurchaseInvitationMode"
 	BetaLicenseAgreementsGetCollectionParamsFieldsAppsInAppPurchases                         BetaLicenseAgreementsGetCollectionParamsFieldsApps = "inAppPurchases"
 	BetaLicenseAgreementsGetCollectionParamsFieldsAppsInAppPurchasesV2                       BetaLicenseAgreementsGetCollectionParamsFieldsApps = "inAppPurchasesV2"
 	BetaLicenseAgreementsGetCollectionParamsFieldsAppsIsOrEverWasMadeForKids                 BetaLicenseAgreementsGetCollectionParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -48496,6 +48854,8 @@ func (e BetaLicenseAgreementsGetCollectionParamsFieldsApps) Valid() bool {
 	case BetaLicenseAgreementsGetCollectionParamsFieldsAppsGameCenterDetail:
 		return true
 	case BetaLicenseAgreementsGetCollectionParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case BetaLicenseAgreementsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case BetaLicenseAgreementsGetCollectionParamsFieldsAppsInAppPurchases:
 		return true
@@ -48713,6 +49073,7 @@ const (
 	BetaTestersGetCollectionParamsFieldsAppsEndUserLicenseAgreement                BetaTestersGetCollectionParamsFieldsApps = "endUserLicenseAgreement"
 	BetaTestersGetCollectionParamsFieldsAppsGameCenterDetail                       BetaTestersGetCollectionParamsFieldsApps = "gameCenterDetail"
 	BetaTestersGetCollectionParamsFieldsAppsGameCenterEnabledVersions              BetaTestersGetCollectionParamsFieldsApps = "gameCenterEnabledVersions"
+	BetaTestersGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode            BetaTestersGetCollectionParamsFieldsApps = "groupPurchaseInvitationMode"
 	BetaTestersGetCollectionParamsFieldsAppsInAppPurchases                         BetaTestersGetCollectionParamsFieldsApps = "inAppPurchases"
 	BetaTestersGetCollectionParamsFieldsAppsInAppPurchasesV2                       BetaTestersGetCollectionParamsFieldsApps = "inAppPurchasesV2"
 	BetaTestersGetCollectionParamsFieldsAppsIsOrEverWasMadeForKids                 BetaTestersGetCollectionParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -48811,6 +49172,8 @@ func (e BetaTestersGetCollectionParamsFieldsApps) Valid() bool {
 	case BetaTestersGetCollectionParamsFieldsAppsGameCenterDetail:
 		return true
 	case BetaTestersGetCollectionParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case BetaTestersGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case BetaTestersGetCollectionParamsFieldsAppsInAppPurchases:
 		return true
@@ -49112,6 +49475,7 @@ const (
 	BetaTestersGetInstanceParamsFieldsAppsEndUserLicenseAgreement                BetaTestersGetInstanceParamsFieldsApps = "endUserLicenseAgreement"
 	BetaTestersGetInstanceParamsFieldsAppsGameCenterDetail                       BetaTestersGetInstanceParamsFieldsApps = "gameCenterDetail"
 	BetaTestersGetInstanceParamsFieldsAppsGameCenterEnabledVersions              BetaTestersGetInstanceParamsFieldsApps = "gameCenterEnabledVersions"
+	BetaTestersGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode            BetaTestersGetInstanceParamsFieldsApps = "groupPurchaseInvitationMode"
 	BetaTestersGetInstanceParamsFieldsAppsInAppPurchases                         BetaTestersGetInstanceParamsFieldsApps = "inAppPurchases"
 	BetaTestersGetInstanceParamsFieldsAppsInAppPurchasesV2                       BetaTestersGetInstanceParamsFieldsApps = "inAppPurchasesV2"
 	BetaTestersGetInstanceParamsFieldsAppsIsOrEverWasMadeForKids                 BetaTestersGetInstanceParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -49210,6 +49574,8 @@ func (e BetaTestersGetInstanceParamsFieldsApps) Valid() bool {
 	case BetaTestersGetInstanceParamsFieldsAppsGameCenterDetail:
 		return true
 	case BetaTestersGetInstanceParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case BetaTestersGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case BetaTestersGetInstanceParamsFieldsAppsInAppPurchases:
 		return true
@@ -50102,6 +50468,7 @@ const (
 	BuildsGetCollectionParamsFieldsAppsEndUserLicenseAgreement                BuildsGetCollectionParamsFieldsApps = "endUserLicenseAgreement"
 	BuildsGetCollectionParamsFieldsAppsGameCenterDetail                       BuildsGetCollectionParamsFieldsApps = "gameCenterDetail"
 	BuildsGetCollectionParamsFieldsAppsGameCenterEnabledVersions              BuildsGetCollectionParamsFieldsApps = "gameCenterEnabledVersions"
+	BuildsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode            BuildsGetCollectionParamsFieldsApps = "groupPurchaseInvitationMode"
 	BuildsGetCollectionParamsFieldsAppsInAppPurchases                         BuildsGetCollectionParamsFieldsApps = "inAppPurchases"
 	BuildsGetCollectionParamsFieldsAppsInAppPurchasesV2                       BuildsGetCollectionParamsFieldsApps = "inAppPurchasesV2"
 	BuildsGetCollectionParamsFieldsAppsIsOrEverWasMadeForKids                 BuildsGetCollectionParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -50200,6 +50567,8 @@ func (e BuildsGetCollectionParamsFieldsApps) Valid() bool {
 	case BuildsGetCollectionParamsFieldsAppsGameCenterDetail:
 		return true
 	case BuildsGetCollectionParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case BuildsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case BuildsGetCollectionParamsFieldsAppsInAppPurchases:
 		return true
@@ -50918,6 +51287,7 @@ const (
 	BuildsGetInstanceParamsFieldsAppsEndUserLicenseAgreement                BuildsGetInstanceParamsFieldsApps = "endUserLicenseAgreement"
 	BuildsGetInstanceParamsFieldsAppsGameCenterDetail                       BuildsGetInstanceParamsFieldsApps = "gameCenterDetail"
 	BuildsGetInstanceParamsFieldsAppsGameCenterEnabledVersions              BuildsGetInstanceParamsFieldsApps = "gameCenterEnabledVersions"
+	BuildsGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode            BuildsGetInstanceParamsFieldsApps = "groupPurchaseInvitationMode"
 	BuildsGetInstanceParamsFieldsAppsInAppPurchases                         BuildsGetInstanceParamsFieldsApps = "inAppPurchases"
 	BuildsGetInstanceParamsFieldsAppsInAppPurchasesV2                       BuildsGetInstanceParamsFieldsApps = "inAppPurchasesV2"
 	BuildsGetInstanceParamsFieldsAppsIsOrEverWasMadeForKids                 BuildsGetInstanceParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -51016,6 +51386,8 @@ func (e BuildsGetInstanceParamsFieldsApps) Valid() bool {
 	case BuildsGetInstanceParamsFieldsAppsGameCenterDetail:
 		return true
 	case BuildsGetInstanceParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case BuildsGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case BuildsGetInstanceParamsFieldsAppsInAppPurchases:
 		return true
@@ -51572,6 +51944,7 @@ const (
 	BundleIdsGetCollectionParamsFieldsAppsEndUserLicenseAgreement                BundleIdsGetCollectionParamsFieldsApps = "endUserLicenseAgreement"
 	BundleIdsGetCollectionParamsFieldsAppsGameCenterDetail                       BundleIdsGetCollectionParamsFieldsApps = "gameCenterDetail"
 	BundleIdsGetCollectionParamsFieldsAppsGameCenterEnabledVersions              BundleIdsGetCollectionParamsFieldsApps = "gameCenterEnabledVersions"
+	BundleIdsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode            BundleIdsGetCollectionParamsFieldsApps = "groupPurchaseInvitationMode"
 	BundleIdsGetCollectionParamsFieldsAppsInAppPurchases                         BundleIdsGetCollectionParamsFieldsApps = "inAppPurchases"
 	BundleIdsGetCollectionParamsFieldsAppsInAppPurchasesV2                       BundleIdsGetCollectionParamsFieldsApps = "inAppPurchasesV2"
 	BundleIdsGetCollectionParamsFieldsAppsIsOrEverWasMadeForKids                 BundleIdsGetCollectionParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -51670,6 +52043,8 @@ func (e BundleIdsGetCollectionParamsFieldsApps) Valid() bool {
 	case BundleIdsGetCollectionParamsFieldsAppsGameCenterDetail:
 		return true
 	case BundleIdsGetCollectionParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case BundleIdsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case BundleIdsGetCollectionParamsFieldsAppsInAppPurchases:
 		return true
@@ -51875,6 +52250,7 @@ const (
 	BundleIdsGetInstanceParamsFieldsAppsEndUserLicenseAgreement                BundleIdsGetInstanceParamsFieldsApps = "endUserLicenseAgreement"
 	BundleIdsGetInstanceParamsFieldsAppsGameCenterDetail                       BundleIdsGetInstanceParamsFieldsApps = "gameCenterDetail"
 	BundleIdsGetInstanceParamsFieldsAppsGameCenterEnabledVersions              BundleIdsGetInstanceParamsFieldsApps = "gameCenterEnabledVersions"
+	BundleIdsGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode            BundleIdsGetInstanceParamsFieldsApps = "groupPurchaseInvitationMode"
 	BundleIdsGetInstanceParamsFieldsAppsInAppPurchases                         BundleIdsGetInstanceParamsFieldsApps = "inAppPurchases"
 	BundleIdsGetInstanceParamsFieldsAppsInAppPurchasesV2                       BundleIdsGetInstanceParamsFieldsApps = "inAppPurchasesV2"
 	BundleIdsGetInstanceParamsFieldsAppsIsOrEverWasMadeForKids                 BundleIdsGetInstanceParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -51973,6 +52349,8 @@ func (e BundleIdsGetInstanceParamsFieldsApps) Valid() bool {
 	case BundleIdsGetInstanceParamsFieldsAppsGameCenterDetail:
 		return true
 	case BundleIdsGetInstanceParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case BundleIdsGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case BundleIdsGetInstanceParamsFieldsAppsInAppPurchases:
 		return true
@@ -52514,6 +52892,7 @@ const (
 	CiProductsGetCollectionParamsFieldsAppsEndUserLicenseAgreement                CiProductsGetCollectionParamsFieldsApps = "endUserLicenseAgreement"
 	CiProductsGetCollectionParamsFieldsAppsGameCenterDetail                       CiProductsGetCollectionParamsFieldsApps = "gameCenterDetail"
 	CiProductsGetCollectionParamsFieldsAppsGameCenterEnabledVersions              CiProductsGetCollectionParamsFieldsApps = "gameCenterEnabledVersions"
+	CiProductsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode            CiProductsGetCollectionParamsFieldsApps = "groupPurchaseInvitationMode"
 	CiProductsGetCollectionParamsFieldsAppsInAppPurchases                         CiProductsGetCollectionParamsFieldsApps = "inAppPurchases"
 	CiProductsGetCollectionParamsFieldsAppsInAppPurchasesV2                       CiProductsGetCollectionParamsFieldsApps = "inAppPurchasesV2"
 	CiProductsGetCollectionParamsFieldsAppsIsOrEverWasMadeForKids                 CiProductsGetCollectionParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -52612,6 +52991,8 @@ func (e CiProductsGetCollectionParamsFieldsApps) Valid() bool {
 	case CiProductsGetCollectionParamsFieldsAppsGameCenterDetail:
 		return true
 	case CiProductsGetCollectionParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case CiProductsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case CiProductsGetCollectionParamsFieldsAppsInAppPurchases:
 		return true
@@ -61910,6 +62291,7 @@ const (
 	NominationsGetCollectionParamsFieldsAppsEndUserLicenseAgreement                NominationsGetCollectionParamsFieldsApps = "endUserLicenseAgreement"
 	NominationsGetCollectionParamsFieldsAppsGameCenterDetail                       NominationsGetCollectionParamsFieldsApps = "gameCenterDetail"
 	NominationsGetCollectionParamsFieldsAppsGameCenterEnabledVersions              NominationsGetCollectionParamsFieldsApps = "gameCenterEnabledVersions"
+	NominationsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode            NominationsGetCollectionParamsFieldsApps = "groupPurchaseInvitationMode"
 	NominationsGetCollectionParamsFieldsAppsInAppPurchases                         NominationsGetCollectionParamsFieldsApps = "inAppPurchases"
 	NominationsGetCollectionParamsFieldsAppsInAppPurchasesV2                       NominationsGetCollectionParamsFieldsApps = "inAppPurchasesV2"
 	NominationsGetCollectionParamsFieldsAppsIsOrEverWasMadeForKids                 NominationsGetCollectionParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -62008,6 +62390,8 @@ func (e NominationsGetCollectionParamsFieldsApps) Valid() bool {
 	case NominationsGetCollectionParamsFieldsAppsGameCenterDetail:
 		return true
 	case NominationsGetCollectionParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case NominationsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case NominationsGetCollectionParamsFieldsAppsInAppPurchases:
 		return true
@@ -62291,6 +62675,7 @@ const (
 	NominationsGetInstanceParamsFieldsAppsEndUserLicenseAgreement                NominationsGetInstanceParamsFieldsApps = "endUserLicenseAgreement"
 	NominationsGetInstanceParamsFieldsAppsGameCenterDetail                       NominationsGetInstanceParamsFieldsApps = "gameCenterDetail"
 	NominationsGetInstanceParamsFieldsAppsGameCenterEnabledVersions              NominationsGetInstanceParamsFieldsApps = "gameCenterEnabledVersions"
+	NominationsGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode            NominationsGetInstanceParamsFieldsApps = "groupPurchaseInvitationMode"
 	NominationsGetInstanceParamsFieldsAppsInAppPurchases                         NominationsGetInstanceParamsFieldsApps = "inAppPurchases"
 	NominationsGetInstanceParamsFieldsAppsInAppPurchasesV2                       NominationsGetInstanceParamsFieldsApps = "inAppPurchasesV2"
 	NominationsGetInstanceParamsFieldsAppsIsOrEverWasMadeForKids                 NominationsGetInstanceParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -62389,6 +62774,8 @@ func (e NominationsGetInstanceParamsFieldsApps) Valid() bool {
 	case NominationsGetInstanceParamsFieldsAppsGameCenterDetail:
 		return true
 	case NominationsGetInstanceParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case NominationsGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case NominationsGetInstanceParamsFieldsAppsInAppPurchases:
 		return true
@@ -63149,6 +63536,7 @@ const (
 	PreReleaseVersionsGetCollectionParamsFieldsAppsEndUserLicenseAgreement                PreReleaseVersionsGetCollectionParamsFieldsApps = "endUserLicenseAgreement"
 	PreReleaseVersionsGetCollectionParamsFieldsAppsGameCenterDetail                       PreReleaseVersionsGetCollectionParamsFieldsApps = "gameCenterDetail"
 	PreReleaseVersionsGetCollectionParamsFieldsAppsGameCenterEnabledVersions              PreReleaseVersionsGetCollectionParamsFieldsApps = "gameCenterEnabledVersions"
+	PreReleaseVersionsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode            PreReleaseVersionsGetCollectionParamsFieldsApps = "groupPurchaseInvitationMode"
 	PreReleaseVersionsGetCollectionParamsFieldsAppsInAppPurchases                         PreReleaseVersionsGetCollectionParamsFieldsApps = "inAppPurchases"
 	PreReleaseVersionsGetCollectionParamsFieldsAppsInAppPurchasesV2                       PreReleaseVersionsGetCollectionParamsFieldsApps = "inAppPurchasesV2"
 	PreReleaseVersionsGetCollectionParamsFieldsAppsIsOrEverWasMadeForKids                 PreReleaseVersionsGetCollectionParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -63247,6 +63635,8 @@ func (e PreReleaseVersionsGetCollectionParamsFieldsApps) Valid() bool {
 	case PreReleaseVersionsGetCollectionParamsFieldsAppsGameCenterDetail:
 		return true
 	case PreReleaseVersionsGetCollectionParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case PreReleaseVersionsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case PreReleaseVersionsGetCollectionParamsFieldsAppsInAppPurchases:
 		return true
@@ -64766,6 +65156,7 @@ const (
 	ReviewSubmissionsGetCollectionParamsFieldsAppsEndUserLicenseAgreement                ReviewSubmissionsGetCollectionParamsFieldsApps = "endUserLicenseAgreement"
 	ReviewSubmissionsGetCollectionParamsFieldsAppsGameCenterDetail                       ReviewSubmissionsGetCollectionParamsFieldsApps = "gameCenterDetail"
 	ReviewSubmissionsGetCollectionParamsFieldsAppsGameCenterEnabledVersions              ReviewSubmissionsGetCollectionParamsFieldsApps = "gameCenterEnabledVersions"
+	ReviewSubmissionsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode            ReviewSubmissionsGetCollectionParamsFieldsApps = "groupPurchaseInvitationMode"
 	ReviewSubmissionsGetCollectionParamsFieldsAppsInAppPurchases                         ReviewSubmissionsGetCollectionParamsFieldsApps = "inAppPurchases"
 	ReviewSubmissionsGetCollectionParamsFieldsAppsInAppPurchasesV2                       ReviewSubmissionsGetCollectionParamsFieldsApps = "inAppPurchasesV2"
 	ReviewSubmissionsGetCollectionParamsFieldsAppsIsOrEverWasMadeForKids                 ReviewSubmissionsGetCollectionParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -64864,6 +65255,8 @@ func (e ReviewSubmissionsGetCollectionParamsFieldsApps) Valid() bool {
 	case ReviewSubmissionsGetCollectionParamsFieldsAppsGameCenterDetail:
 		return true
 	case ReviewSubmissionsGetCollectionParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case ReviewSubmissionsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case ReviewSubmissionsGetCollectionParamsFieldsAppsInAppPurchases:
 		return true
@@ -66305,6 +66698,7 @@ func (e SubscriptionGroupsSubscriptionsGetToManyRelatedParamsFieldsSubscriptionO
 
 // Defines values for SubscriptionGroupsSubscriptionsGetToManyRelatedParamsFieldsSubscriptionPrices.
 const (
+	SubscriptionGroupsSubscriptionsGetToManyRelatedParamsFieldsSubscriptionPricesAdditionalPriceTiers   SubscriptionGroupsSubscriptionsGetToManyRelatedParamsFieldsSubscriptionPrices = "additionalPriceTiers"
 	SubscriptionGroupsSubscriptionsGetToManyRelatedParamsFieldsSubscriptionPricesPlanType               SubscriptionGroupsSubscriptionsGetToManyRelatedParamsFieldsSubscriptionPrices = "planType"
 	SubscriptionGroupsSubscriptionsGetToManyRelatedParamsFieldsSubscriptionPricesPreserved              SubscriptionGroupsSubscriptionsGetToManyRelatedParamsFieldsSubscriptionPrices = "preserved"
 	SubscriptionGroupsSubscriptionsGetToManyRelatedParamsFieldsSubscriptionPricesStartDate              SubscriptionGroupsSubscriptionsGetToManyRelatedParamsFieldsSubscriptionPrices = "startDate"
@@ -66315,6 +66709,8 @@ const (
 // Valid indicates whether the value is a known member of the SubscriptionGroupsSubscriptionsGetToManyRelatedParamsFieldsSubscriptionPrices enum.
 func (e SubscriptionGroupsSubscriptionsGetToManyRelatedParamsFieldsSubscriptionPrices) Valid() bool {
 	switch e {
+	case SubscriptionGroupsSubscriptionsGetToManyRelatedParamsFieldsSubscriptionPricesAdditionalPriceTiers:
+		return true
 	case SubscriptionGroupsSubscriptionsGetToManyRelatedParamsFieldsSubscriptionPricesPlanType:
 		return true
 	case SubscriptionGroupsSubscriptionsGetToManyRelatedParamsFieldsSubscriptionPricesPreserved:
@@ -67392,6 +67788,195 @@ func (e SubscriptionPricePointsEqualizationsGetToManyRelatedParamsInclude) Valid
 	}
 }
 
+// Defines values for SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePoints.
+const (
+	SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePointsAdjustedEqualizations SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePoints = "adjustedEqualizations"
+	SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePointsCustomerPrice         SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePoints = "customerPrice"
+	SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePointsEqualizations         SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePoints = "equalizations"
+	SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePointsProceeds              SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePoints = "proceeds"
+	SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePointsProceedsYear2         SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePoints = "proceedsYear2"
+	SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePointsTerritory             SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePoints = "territory"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePoints enum.
+func (e SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePoints) Valid() bool {
+	switch e {
+	case SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePointsAdjustedEqualizations:
+		return true
+	case SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePointsCustomerPrice:
+		return true
+	case SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePointsEqualizations:
+		return true
+	case SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePointsProceeds:
+		return true
+	case SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePointsProceedsYear2:
+		return true
+	case SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePointsTerritory:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPriceTierEqualizationsCreateInstanceParamsInclude.
+const (
+	SubscriptionPriceTierEqualizationsCreateInstanceParamsIncludePriceTierPricePoints SubscriptionPriceTierEqualizationsCreateInstanceParamsInclude = "priceTierPricePoints"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceTierEqualizationsCreateInstanceParamsInclude enum.
+func (e SubscriptionPriceTierEqualizationsCreateInstanceParamsInclude) Valid() bool {
+	switch e {
+	case SubscriptionPriceTierEqualizationsCreateInstanceParamsIncludePriceTierPricePoints:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPriceTierEqualizations.
+const (
+	SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPriceTierEqualizationsEqualizedPrices      SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPriceTierEqualizations = "equalizedPrices"
+	SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPriceTierEqualizationsPriceTierPricePoints SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPriceTierEqualizations = "priceTierPricePoints"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPriceTierEqualizations enum.
+func (e SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPriceTierEqualizations) Valid() bool {
+	switch e {
+	case SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPriceTierEqualizationsEqualizedPrices:
+		return true
+	case SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPriceTierEqualizationsPriceTierPricePoints:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPriceTiers.
+const (
+	SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPriceTiersMinQuantity            SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPriceTiers = "minQuantity"
+	SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPriceTiersSubscriptionPricePoint SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPriceTiers = "subscriptionPricePoint"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPriceTiers enum.
+func (e SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPriceTiers) Valid() bool {
+	switch e {
+	case SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPriceTiersMinQuantity:
+		return true
+	case SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPriceTiersSubscriptionPricePoint:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePoints.
+const (
+	SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePointsAdjustedEqualizations SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePoints = "adjustedEqualizations"
+	SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePointsCustomerPrice         SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePoints = "customerPrice"
+	SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePointsEqualizations         SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePoints = "equalizations"
+	SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePointsProceeds              SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePoints = "proceeds"
+	SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePointsProceedsYear2         SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePoints = "proceedsYear2"
+	SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePointsTerritory             SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePoints = "territory"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePoints enum.
+func (e SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePoints) Valid() bool {
+	switch e {
+	case SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePointsAdjustedEqualizations:
+		return true
+	case SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePointsCustomerPrice:
+		return true
+	case SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePointsEqualizations:
+		return true
+	case SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePointsProceeds:
+		return true
+	case SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePointsProceedsYear2:
+		return true
+	case SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePointsTerritory:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPriceTiersGetCollectionParamsInclude.
+const (
+	SubscriptionPriceTiersGetCollectionParamsIncludeSubscriptionPricePoint SubscriptionPriceTiersGetCollectionParamsInclude = "subscriptionPricePoint"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPriceTiersGetCollectionParamsInclude enum.
+func (e SubscriptionPriceTiersGetCollectionParamsInclude) Valid() bool {
+	switch e {
+	case SubscriptionPriceTiersGetCollectionParamsIncludeSubscriptionPricePoint:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPriceTiers.
+const (
+	SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPriceTiersMinQuantity            SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPriceTiers = "minQuantity"
+	SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPriceTiersSubscriptionPricePoint SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPriceTiers = "subscriptionPricePoint"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPriceTiers enum.
+func (e SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPriceTiers) Valid() bool {
+	switch e {
+	case SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPriceTiersMinQuantity:
+		return true
+	case SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPriceTiersSubscriptionPricePoint:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePoints.
+const (
+	SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePointsAdjustedEqualizations SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePoints = "adjustedEqualizations"
+	SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePointsCustomerPrice         SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePoints = "customerPrice"
+	SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePointsEqualizations         SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePoints = "equalizations"
+	SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePointsProceeds              SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePoints = "proceeds"
+	SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePointsProceedsYear2         SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePoints = "proceedsYear2"
+	SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePointsTerritory             SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePoints = "territory"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePoints enum.
+func (e SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePoints) Valid() bool {
+	switch e {
+	case SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePointsAdjustedEqualizations:
+		return true
+	case SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePointsCustomerPrice:
+		return true
+	case SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePointsEqualizations:
+		return true
+	case SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePointsProceeds:
+		return true
+	case SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePointsProceedsYear2:
+		return true
+	case SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePointsTerritory:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsInclude.
+const (
+	SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsIncludeSubscriptionPricePoint SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsInclude = "subscriptionPricePoint"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsInclude enum.
+func (e SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsInclude) Valid() bool {
+	switch e {
+	case SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsIncludeSubscriptionPricePoint:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SubscriptionPromotionalOffersGetInstanceParamsFieldsSubscriptionPromotionalOffers.
 const (
 	SubscriptionPromotionalOffersGetInstanceParamsFieldsSubscriptionPromotionalOffersDuration                   SubscriptionPromotionalOffersGetInstanceParamsFieldsSubscriptionPromotionalOffers = "duration"
@@ -68051,6 +68636,7 @@ func (e SubscriptionsGetInstanceParamsFieldsSubscriptionOfferCodes) Valid() bool
 
 // Defines values for SubscriptionsGetInstanceParamsFieldsSubscriptionPrices.
 const (
+	SubscriptionsGetInstanceParamsFieldsSubscriptionPricesAdditionalPriceTiers   SubscriptionsGetInstanceParamsFieldsSubscriptionPrices = "additionalPriceTiers"
 	SubscriptionsGetInstanceParamsFieldsSubscriptionPricesPlanType               SubscriptionsGetInstanceParamsFieldsSubscriptionPrices = "planType"
 	SubscriptionsGetInstanceParamsFieldsSubscriptionPricesPreserved              SubscriptionsGetInstanceParamsFieldsSubscriptionPrices = "preserved"
 	SubscriptionsGetInstanceParamsFieldsSubscriptionPricesStartDate              SubscriptionsGetInstanceParamsFieldsSubscriptionPrices = "startDate"
@@ -68061,6 +68647,8 @@ const (
 // Valid indicates whether the value is a known member of the SubscriptionsGetInstanceParamsFieldsSubscriptionPrices enum.
 func (e SubscriptionsGetInstanceParamsFieldsSubscriptionPrices) Valid() bool {
 	switch e {
+	case SubscriptionsGetInstanceParamsFieldsSubscriptionPricesAdditionalPriceTiers:
+		return true
 	case SubscriptionsGetInstanceParamsFieldsSubscriptionPricesPlanType:
 		return true
 	case SubscriptionsGetInstanceParamsFieldsSubscriptionPricesPreserved:
@@ -68855,6 +69443,7 @@ func (e SubscriptionsPricesGetToManyRelatedParamsFilterPlanType) Valid() bool {
 
 // Defines values for SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPrices.
 const (
+	SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPricesAdditionalPriceTiers   SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPrices = "additionalPriceTiers"
 	SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPricesPlanType               SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPrices = "planType"
 	SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPricesPreserved              SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPrices = "preserved"
 	SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPricesStartDate              SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPrices = "startDate"
@@ -68865,6 +69454,8 @@ const (
 // Valid indicates whether the value is a known member of the SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPrices enum.
 func (e SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPrices) Valid() bool {
 	switch e {
+	case SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPricesAdditionalPriceTiers:
+		return true
 	case SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPricesPlanType:
 		return true
 	case SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPricesPreserved:
@@ -68925,8 +69516,27 @@ func (e SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPricePoints) 
 	}
 }
 
+// Defines values for SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPriceTiers.
+const (
+	SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPriceTiersMinQuantity            SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPriceTiers = "minQuantity"
+	SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPriceTiersSubscriptionPricePoint SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPriceTiers = "subscriptionPricePoint"
+)
+
+// Valid indicates whether the value is a known member of the SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPriceTiers enum.
+func (e SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPriceTiers) Valid() bool {
+	switch e {
+	case SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPriceTiersMinQuantity:
+		return true
+	case SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPriceTiersSubscriptionPricePoint:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SubscriptionsPricesGetToManyRelatedParamsInclude.
 const (
+	SubscriptionsPricesGetToManyRelatedParamsIncludeAdditionalPriceTiers   SubscriptionsPricesGetToManyRelatedParamsInclude = "additionalPriceTiers"
 	SubscriptionsPricesGetToManyRelatedParamsIncludeSubscriptionPricePoint SubscriptionsPricesGetToManyRelatedParamsInclude = "subscriptionPricePoint"
 	SubscriptionsPricesGetToManyRelatedParamsIncludeTerritory              SubscriptionsPricesGetToManyRelatedParamsInclude = "territory"
 )
@@ -68934,6 +69544,8 @@ const (
 // Valid indicates whether the value is a known member of the SubscriptionsPricesGetToManyRelatedParamsInclude enum.
 func (e SubscriptionsPricesGetToManyRelatedParamsInclude) Valid() bool {
 	switch e {
+	case SubscriptionsPricesGetToManyRelatedParamsIncludeAdditionalPriceTiers:
+		return true
 	case SubscriptionsPricesGetToManyRelatedParamsIncludeSubscriptionPricePoint:
 		return true
 	case SubscriptionsPricesGetToManyRelatedParamsIncludeTerritory:
@@ -69344,6 +69956,7 @@ const (
 	UserInvitationsGetCollectionParamsFieldsAppsEndUserLicenseAgreement                UserInvitationsGetCollectionParamsFieldsApps = "endUserLicenseAgreement"
 	UserInvitationsGetCollectionParamsFieldsAppsGameCenterDetail                       UserInvitationsGetCollectionParamsFieldsApps = "gameCenterDetail"
 	UserInvitationsGetCollectionParamsFieldsAppsGameCenterEnabledVersions              UserInvitationsGetCollectionParamsFieldsApps = "gameCenterEnabledVersions"
+	UserInvitationsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode            UserInvitationsGetCollectionParamsFieldsApps = "groupPurchaseInvitationMode"
 	UserInvitationsGetCollectionParamsFieldsAppsInAppPurchases                         UserInvitationsGetCollectionParamsFieldsApps = "inAppPurchases"
 	UserInvitationsGetCollectionParamsFieldsAppsInAppPurchasesV2                       UserInvitationsGetCollectionParamsFieldsApps = "inAppPurchasesV2"
 	UserInvitationsGetCollectionParamsFieldsAppsIsOrEverWasMadeForKids                 UserInvitationsGetCollectionParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -69442,6 +70055,8 @@ func (e UserInvitationsGetCollectionParamsFieldsApps) Valid() bool {
 	case UserInvitationsGetCollectionParamsFieldsAppsGameCenterDetail:
 		return true
 	case UserInvitationsGetCollectionParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case UserInvitationsGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case UserInvitationsGetCollectionParamsFieldsAppsInAppPurchases:
 		return true
@@ -69653,6 +70268,7 @@ const (
 	UsersGetCollectionParamsFieldsAppsEndUserLicenseAgreement                UsersGetCollectionParamsFieldsApps = "endUserLicenseAgreement"
 	UsersGetCollectionParamsFieldsAppsGameCenterDetail                       UsersGetCollectionParamsFieldsApps = "gameCenterDetail"
 	UsersGetCollectionParamsFieldsAppsGameCenterEnabledVersions              UsersGetCollectionParamsFieldsApps = "gameCenterEnabledVersions"
+	UsersGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode            UsersGetCollectionParamsFieldsApps = "groupPurchaseInvitationMode"
 	UsersGetCollectionParamsFieldsAppsInAppPurchases                         UsersGetCollectionParamsFieldsApps = "inAppPurchases"
 	UsersGetCollectionParamsFieldsAppsInAppPurchasesV2                       UsersGetCollectionParamsFieldsApps = "inAppPurchasesV2"
 	UsersGetCollectionParamsFieldsAppsIsOrEverWasMadeForKids                 UsersGetCollectionParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -69751,6 +70367,8 @@ func (e UsersGetCollectionParamsFieldsApps) Valid() bool {
 	case UsersGetCollectionParamsFieldsAppsGameCenterDetail:
 		return true
 	case UsersGetCollectionParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case UsersGetCollectionParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case UsersGetCollectionParamsFieldsAppsInAppPurchases:
 		return true
@@ -69887,6 +70505,7 @@ const (
 	UsersGetInstanceParamsFieldsAppsEndUserLicenseAgreement                UsersGetInstanceParamsFieldsApps = "endUserLicenseAgreement"
 	UsersGetInstanceParamsFieldsAppsGameCenterDetail                       UsersGetInstanceParamsFieldsApps = "gameCenterDetail"
 	UsersGetInstanceParamsFieldsAppsGameCenterEnabledVersions              UsersGetInstanceParamsFieldsApps = "gameCenterEnabledVersions"
+	UsersGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode            UsersGetInstanceParamsFieldsApps = "groupPurchaseInvitationMode"
 	UsersGetInstanceParamsFieldsAppsInAppPurchases                         UsersGetInstanceParamsFieldsApps = "inAppPurchases"
 	UsersGetInstanceParamsFieldsAppsInAppPurchasesV2                       UsersGetInstanceParamsFieldsApps = "inAppPurchasesV2"
 	UsersGetInstanceParamsFieldsAppsIsOrEverWasMadeForKids                 UsersGetInstanceParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -69985,6 +70604,8 @@ func (e UsersGetInstanceParamsFieldsApps) Valid() bool {
 	case UsersGetInstanceParamsFieldsAppsGameCenterDetail:
 		return true
 	case UsersGetInstanceParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case UsersGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case UsersGetInstanceParamsFieldsAppsInAppPurchases:
 		return true
@@ -70118,6 +70739,7 @@ const (
 	WebhooksGetInstanceParamsFieldsAppsEndUserLicenseAgreement                WebhooksGetInstanceParamsFieldsApps = "endUserLicenseAgreement"
 	WebhooksGetInstanceParamsFieldsAppsGameCenterDetail                       WebhooksGetInstanceParamsFieldsApps = "gameCenterDetail"
 	WebhooksGetInstanceParamsFieldsAppsGameCenterEnabledVersions              WebhooksGetInstanceParamsFieldsApps = "gameCenterEnabledVersions"
+	WebhooksGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode            WebhooksGetInstanceParamsFieldsApps = "groupPurchaseInvitationMode"
 	WebhooksGetInstanceParamsFieldsAppsInAppPurchases                         WebhooksGetInstanceParamsFieldsApps = "inAppPurchases"
 	WebhooksGetInstanceParamsFieldsAppsInAppPurchasesV2                       WebhooksGetInstanceParamsFieldsApps = "inAppPurchasesV2"
 	WebhooksGetInstanceParamsFieldsAppsIsOrEverWasMadeForKids                 WebhooksGetInstanceParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -70216,6 +70838,8 @@ func (e WebhooksGetInstanceParamsFieldsApps) Valid() bool {
 	case WebhooksGetInstanceParamsFieldsAppsGameCenterDetail:
 		return true
 	case WebhooksGetInstanceParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case WebhooksGetInstanceParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case WebhooksGetInstanceParamsFieldsAppsInAppPurchases:
 		return true
@@ -70688,6 +71312,7 @@ const (
 	AppStoreVersionExperimentsV2GetInstanceParamsFieldsAppsEndUserLicenseAgreement                AppStoreVersionExperimentsV2GetInstanceParamsFieldsApps = "endUserLicenseAgreement"
 	AppStoreVersionExperimentsV2GetInstanceParamsFieldsAppsGameCenterDetail                       AppStoreVersionExperimentsV2GetInstanceParamsFieldsApps = "gameCenterDetail"
 	AppStoreVersionExperimentsV2GetInstanceParamsFieldsAppsGameCenterEnabledVersions              AppStoreVersionExperimentsV2GetInstanceParamsFieldsApps = "gameCenterEnabledVersions"
+	AppStoreVersionExperimentsV2GetInstanceParamsFieldsAppsGroupPurchaseInvitationMode            AppStoreVersionExperimentsV2GetInstanceParamsFieldsApps = "groupPurchaseInvitationMode"
 	AppStoreVersionExperimentsV2GetInstanceParamsFieldsAppsInAppPurchases                         AppStoreVersionExperimentsV2GetInstanceParamsFieldsApps = "inAppPurchases"
 	AppStoreVersionExperimentsV2GetInstanceParamsFieldsAppsInAppPurchasesV2                       AppStoreVersionExperimentsV2GetInstanceParamsFieldsApps = "inAppPurchasesV2"
 	AppStoreVersionExperimentsV2GetInstanceParamsFieldsAppsIsOrEverWasMadeForKids                 AppStoreVersionExperimentsV2GetInstanceParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -70786,6 +71411,8 @@ func (e AppStoreVersionExperimentsV2GetInstanceParamsFieldsApps) Valid() bool {
 	case AppStoreVersionExperimentsV2GetInstanceParamsFieldsAppsGameCenterDetail:
 		return true
 	case AppStoreVersionExperimentsV2GetInstanceParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case AppStoreVersionExperimentsV2GetInstanceParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case AppStoreVersionExperimentsV2GetInstanceParamsFieldsAppsInAppPurchases:
 		return true
@@ -74246,6 +74873,7 @@ const (
 	AppPricePointsV3EqualizationsGetToManyRelatedParamsFieldsAppsEndUserLicenseAgreement                AppPricePointsV3EqualizationsGetToManyRelatedParamsFieldsApps = "endUserLicenseAgreement"
 	AppPricePointsV3EqualizationsGetToManyRelatedParamsFieldsAppsGameCenterDetail                       AppPricePointsV3EqualizationsGetToManyRelatedParamsFieldsApps = "gameCenterDetail"
 	AppPricePointsV3EqualizationsGetToManyRelatedParamsFieldsAppsGameCenterEnabledVersions              AppPricePointsV3EqualizationsGetToManyRelatedParamsFieldsApps = "gameCenterEnabledVersions"
+	AppPricePointsV3EqualizationsGetToManyRelatedParamsFieldsAppsGroupPurchaseInvitationMode            AppPricePointsV3EqualizationsGetToManyRelatedParamsFieldsApps = "groupPurchaseInvitationMode"
 	AppPricePointsV3EqualizationsGetToManyRelatedParamsFieldsAppsInAppPurchases                         AppPricePointsV3EqualizationsGetToManyRelatedParamsFieldsApps = "inAppPurchases"
 	AppPricePointsV3EqualizationsGetToManyRelatedParamsFieldsAppsInAppPurchasesV2                       AppPricePointsV3EqualizationsGetToManyRelatedParamsFieldsApps = "inAppPurchasesV2"
 	AppPricePointsV3EqualizationsGetToManyRelatedParamsFieldsAppsIsOrEverWasMadeForKids                 AppPricePointsV3EqualizationsGetToManyRelatedParamsFieldsApps = "isOrEverWasMadeForKids"
@@ -74344,6 +74972,8 @@ func (e AppPricePointsV3EqualizationsGetToManyRelatedParamsFieldsApps) Valid() b
 	case AppPricePointsV3EqualizationsGetToManyRelatedParamsFieldsAppsGameCenterDetail:
 		return true
 	case AppPricePointsV3EqualizationsGetToManyRelatedParamsFieldsAppsGameCenterEnabledVersions:
+		return true
+	case AppPricePointsV3EqualizationsGetToManyRelatedParamsFieldsAppsGroupPurchaseInvitationMode:
 		return true
 	case AppPricePointsV3EqualizationsGetToManyRelatedParamsFieldsAppsInAppPurchases:
 		return true
@@ -74545,6 +75175,7 @@ type AgeRatingDeclaration struct {
 		AgeRatingOverrideV2                         *AgeRatingDeclarationAttributesAgeRatingOverrideV2                         `json:"ageRatingOverrideV2,omitempty"`
 		AlcoholTobaccoOrDrugUseOrReferences         *AgeRatingDeclarationAttributesAlcoholTobaccoOrDrugUseOrReferences         `json:"alcoholTobaccoOrDrugUseOrReferences,omitempty"`
 		Contests                                    *AgeRatingDeclarationAttributesContests                                    `json:"contests,omitempty"`
+		DatingAndRelationships                      *bool                                                                      `json:"datingAndRelationships,omitempty"`
 		DeveloperAgeRatingInfoUrl                   *string                                                                    `json:"developerAgeRatingInfoUrl,omitempty"`
 		Gambling                                    *bool                                                                      `json:"gambling,omitempty"`
 		GamblingSimulated                           *AgeRatingDeclarationAttributesGamblingSimulated                           `json:"gamblingSimulated,omitempty"`
@@ -74562,6 +75193,7 @@ type AgeRatingDeclaration struct {
 		ProfanityOrCrudeHumor                       *AgeRatingDeclarationAttributesProfanityOrCrudeHumor                       `json:"profanityOrCrudeHumor,omitempty"`
 		SexualContentGraphicAndNudity               *AgeRatingDeclarationAttributesSexualContentGraphicAndNudity               `json:"sexualContentGraphicAndNudity,omitempty"`
 		SexualContentOrNudity                       *AgeRatingDeclarationAttributesSexualContentOrNudity                       `json:"sexualContentOrNudity,omitempty"`
+		SharedLocation                              *bool                                                                      `json:"sharedLocation,omitempty"`
 		SocialMedia                                 *bool                                                                      `json:"socialMedia,omitempty"`
 		SocialMediaAgeRestricted                    *bool                                                                      `json:"socialMediaAgeRestricted,omitempty"`
 		UnrestrictedWebAccess                       *bool                                                                      `json:"unrestrictedWebAccess,omitempty"`
@@ -74645,6 +75277,7 @@ type AgeRatingDeclarationUpdateRequest struct {
 			AgeRatingOverrideV2                         *AgeRatingDeclarationUpdateRequestDataAttributesAgeRatingOverrideV2                         `json:"ageRatingOverrideV2,omitempty"`
 			AlcoholTobaccoOrDrugUseOrReferences         *AgeRatingDeclarationUpdateRequestDataAttributesAlcoholTobaccoOrDrugUseOrReferences         `json:"alcoholTobaccoOrDrugUseOrReferences,omitempty"`
 			Contests                                    *AgeRatingDeclarationUpdateRequestDataAttributesContests                                    `json:"contests,omitempty"`
+			DatingAndRelationships                      *bool                                                                                       `json:"datingAndRelationships,omitempty"`
 			DeveloperAgeRatingInfoUrl                   *string                                                                                     `json:"developerAgeRatingInfoUrl,omitempty"`
 			Gambling                                    *bool                                                                                       `json:"gambling,omitempty"`
 			GamblingSimulated                           *AgeRatingDeclarationUpdateRequestDataAttributesGamblingSimulated                           `json:"gamblingSimulated,omitempty"`
@@ -74662,6 +75295,7 @@ type AgeRatingDeclarationUpdateRequest struct {
 			ProfanityOrCrudeHumor                       *AgeRatingDeclarationUpdateRequestDataAttributesProfanityOrCrudeHumor                       `json:"profanityOrCrudeHumor,omitempty"`
 			SexualContentGraphicAndNudity               *AgeRatingDeclarationUpdateRequestDataAttributesSexualContentGraphicAndNudity               `json:"sexualContentGraphicAndNudity,omitempty"`
 			SexualContentOrNudity                       *AgeRatingDeclarationUpdateRequestDataAttributesSexualContentOrNudity                       `json:"sexualContentOrNudity,omitempty"`
+			SharedLocation                              *bool                                                                                       `json:"sharedLocation,omitempty"`
 			SocialMedia                                 *bool                                                                                       `json:"socialMedia,omitempty"`
 			SocialMediaAgeRestricted                    *bool                                                                                       `json:"socialMediaAgeRestricted,omitempty"`
 			UnrestrictedWebAccess                       *bool                                                                                       `json:"unrestrictedWebAccess,omitempty"`
@@ -75213,18 +75847,19 @@ type AndroidToIosAppMappingDetailUpdateRequestDataType string
 // App defines model for App.
 type App struct {
 	Attributes *struct {
-		AccessibilityUrl                       *string                                `json:"accessibilityUrl,omitempty"`
-		BundleId                               *string                                `json:"bundleId,omitempty"`
-		ContentRightsDeclaration               *AppAttributesContentRightsDeclaration `json:"contentRightsDeclaration,omitempty"`
-		IsOrEverWasMadeForKids                 *bool                                  `json:"isOrEverWasMadeForKids,omitempty"`
-		Name                                   *string                                `json:"name,omitempty"`
-		PrimaryLocale                          *string                                `json:"primaryLocale,omitempty"`
-		Sku                                    *string                                `json:"sku,omitempty"`
-		StreamlinedPurchasingEnabled           *bool                                  `json:"streamlinedPurchasingEnabled,omitempty"`
-		SubscriptionStatusUrl                  *string                                `json:"subscriptionStatusUrl,omitempty"`
-		SubscriptionStatusUrlForSandbox        *string                                `json:"subscriptionStatusUrlForSandbox,omitempty"`
-		SubscriptionStatusUrlVersion           *SubscriptionStatusUrlVersion          `json:"subscriptionStatusUrlVersion,omitempty"`
-		SubscriptionStatusUrlVersionForSandbox *SubscriptionStatusUrlVersion          `json:"subscriptionStatusUrlVersionForSandbox,omitempty"`
+		AccessibilityUrl                       *string                                   `json:"accessibilityUrl,omitempty"`
+		BundleId                               *string                                   `json:"bundleId,omitempty"`
+		ContentRightsDeclaration               *AppAttributesContentRightsDeclaration    `json:"contentRightsDeclaration,omitempty"`
+		GroupPurchaseInvitationMode            *AppAttributesGroupPurchaseInvitationMode `json:"groupPurchaseInvitationMode,omitempty"`
+		IsOrEverWasMadeForKids                 *bool                                     `json:"isOrEverWasMadeForKids,omitempty"`
+		Name                                   *string                                   `json:"name,omitempty"`
+		PrimaryLocale                          *string                                   `json:"primaryLocale,omitempty"`
+		Sku                                    *string                                   `json:"sku,omitempty"`
+		StreamlinedPurchasingEnabled           *bool                                     `json:"streamlinedPurchasingEnabled,omitempty"`
+		SubscriptionStatusUrl                  *string                                   `json:"subscriptionStatusUrl,omitempty"`
+		SubscriptionStatusUrlForSandbox        *string                                   `json:"subscriptionStatusUrlForSandbox,omitempty"`
+		SubscriptionStatusUrlVersion           *SubscriptionStatusUrlVersion             `json:"subscriptionStatusUrlVersion,omitempty"`
+		SubscriptionStatusUrlVersionForSandbox *SubscriptionStatusUrlVersion             `json:"subscriptionStatusUrlVersionForSandbox,omitempty"`
 	} `json:"attributes,omitempty"`
 	Id            string         `json:"id"`
 	Links         *ResourceLinks `json:"links,omitempty"`
@@ -75496,6 +76131,9 @@ type App struct {
 
 // AppAttributesContentRightsDeclaration defines model for App.Attributes.ContentRightsDeclaration.
 type AppAttributesContentRightsDeclaration string
+
+// AppAttributesGroupPurchaseInvitationMode defines model for App.Attributes.GroupPurchaseInvitationMode.
+type AppAttributesGroupPurchaseInvitationMode string
 
 // AppRelationshipsAndroidToIosAppMappingDetailsDataType defines model for App.Relationships.AndroidToIosAppMappingDetails.Data.Type.
 type AppRelationshipsAndroidToIosAppMappingDetailsDataType string
@@ -81028,15 +81666,16 @@ type AppTagsResponse struct {
 type AppUpdateRequest struct {
 	Data struct {
 		Attributes *struct {
-			AccessibilityUrl                       *string                                                 `json:"accessibilityUrl,omitempty"`
-			BundleId                               *string                                                 `json:"bundleId,omitempty"`
-			ContentRightsDeclaration               *AppUpdateRequestDataAttributesContentRightsDeclaration `json:"contentRightsDeclaration,omitempty"`
-			PrimaryLocale                          *string                                                 `json:"primaryLocale,omitempty"`
-			StreamlinedPurchasingEnabled           *bool                                                   `json:"streamlinedPurchasingEnabled,omitempty"`
-			SubscriptionStatusUrl                  *string                                                 `json:"subscriptionStatusUrl,omitempty"`
-			SubscriptionStatusUrlForSandbox        *string                                                 `json:"subscriptionStatusUrlForSandbox,omitempty"`
-			SubscriptionStatusUrlVersion           *SubscriptionStatusUrlVersion                           `json:"subscriptionStatusUrlVersion,omitempty"`
-			SubscriptionStatusUrlVersionForSandbox *SubscriptionStatusUrlVersion                           `json:"subscriptionStatusUrlVersionForSandbox,omitempty"`
+			AccessibilityUrl                       *string                                                    `json:"accessibilityUrl,omitempty"`
+			BundleId                               *string                                                    `json:"bundleId,omitempty"`
+			ContentRightsDeclaration               *AppUpdateRequestDataAttributesContentRightsDeclaration    `json:"contentRightsDeclaration,omitempty"`
+			GroupPurchaseInvitationMode            *AppUpdateRequestDataAttributesGroupPurchaseInvitationMode `json:"groupPurchaseInvitationMode,omitempty"`
+			PrimaryLocale                          *string                                                    `json:"primaryLocale,omitempty"`
+			StreamlinedPurchasingEnabled           *bool                                                      `json:"streamlinedPurchasingEnabled,omitempty"`
+			SubscriptionStatusUrl                  *string                                                    `json:"subscriptionStatusUrl,omitempty"`
+			SubscriptionStatusUrlForSandbox        *string                                                    `json:"subscriptionStatusUrlForSandbox,omitempty"`
+			SubscriptionStatusUrlVersion           *SubscriptionStatusUrlVersion                              `json:"subscriptionStatusUrlVersion,omitempty"`
+			SubscriptionStatusUrlVersionForSandbox *SubscriptionStatusUrlVersion                              `json:"subscriptionStatusUrlVersionForSandbox,omitempty"`
 		} `json:"attributes,omitempty"`
 		Id   string                   `json:"id"`
 		Type AppUpdateRequestDataType `json:"type"`
@@ -81045,6 +81684,9 @@ type AppUpdateRequest struct {
 
 // AppUpdateRequestDataAttributesContentRightsDeclaration defines model for AppUpdateRequest.Data.Attributes.ContentRightsDeclaration.
 type AppUpdateRequestDataAttributesContentRightsDeclaration string
+
+// AppUpdateRequestDataAttributesGroupPurchaseInvitationMode defines model for AppUpdateRequest.Data.Attributes.GroupPurchaseInvitationMode.
+type AppUpdateRequestDataAttributesGroupPurchaseInvitationMode string
 
 // AppUpdateRequestDataType defines model for AppUpdateRequest.Data.Type.
 type AppUpdateRequestDataType string
@@ -90553,6 +91195,12 @@ type PromotedPurchasesResponse_Included_Item struct {
 	union json.RawMessage
 }
 
+// ProposedSubscriptionPriceTier defines model for ProposedSubscriptionPriceTier.
+type ProposedSubscriptionPriceTier struct {
+	MinQuantity              int    `json:"minQuantity"`
+	SubscriptionPricePointId string `json:"subscriptionPricePointId"`
+}
+
 // RelationshipLinks defines model for RelationshipLinks.
 type RelationshipLinks struct {
 	Related *string `json:"related,omitempty"`
@@ -92163,6 +92811,13 @@ type SubscriptionCreateRequestDataType string
 // SubscriptionCustomerEligibility defines model for SubscriptionCustomerEligibility.
 type SubscriptionCustomerEligibility string
 
+// SubscriptionEqualizedPriceTiersForTerritory defines model for SubscriptionEqualizedPriceTiersForTerritory.
+type SubscriptionEqualizedPriceTiersForTerritory struct {
+	AdditionalPriceTiers *[]ProposedSubscriptionPriceTier `json:"additionalPriceTiers,omitempty"`
+	BasePricePointId     *string                          `json:"basePricePointId,omitempty"`
+	TerritoryId          *string                          `json:"territoryId,omitempty"`
+}
+
 // SubscriptionGracePeriod defines model for SubscriptionGracePeriod.
 type SubscriptionGracePeriod struct {
 	Attributes *struct {
@@ -93401,6 +94056,14 @@ type SubscriptionPrice struct {
 	Id            string         `json:"id"`
 	Links         *ResourceLinks `json:"links,omitempty"`
 	Relationships *struct {
+		AdditionalPriceTiers *struct {
+			Data *[]struct {
+				Id   string                                                     `json:"id"`
+				Type SubscriptionPriceRelationshipsAdditionalPriceTiersDataType `json:"type"`
+			} `json:"data,omitempty"`
+			Links *RelationshipLinks `json:"links,omitempty"`
+			Meta  *PagingInformation `json:"meta,omitempty"`
+		} `json:"additionalPriceTiers,omitempty"`
 		SubscriptionPricePoint *struct {
 			Data *struct {
 				Id   string                                                       `json:"id"`
@@ -93417,6 +94080,9 @@ type SubscriptionPrice struct {
 	Type SubscriptionPriceType `json:"type"`
 }
 
+// SubscriptionPriceRelationshipsAdditionalPriceTiersDataType defines model for SubscriptionPrice.Relationships.AdditionalPriceTiers.Data.Type.
+type SubscriptionPriceRelationshipsAdditionalPriceTiersDataType string
+
 // SubscriptionPriceRelationshipsSubscriptionPricePointDataType defines model for SubscriptionPrice.Relationships.SubscriptionPricePoint.Data.Type.
 type SubscriptionPriceRelationshipsSubscriptionPricePointDataType string
 
@@ -93425,6 +94091,60 @@ type SubscriptionPriceRelationshipsTerritoryDataType string
 
 // SubscriptionPriceType defines model for SubscriptionPrice.Type.
 type SubscriptionPriceType string
+
+// SubscriptionPriceChangePreview defines model for SubscriptionPriceChangePreview.
+type SubscriptionPriceChangePreview struct {
+	Attributes *struct {
+		ChangeResults *[]struct {
+			ChangeType  *SubscriptionPriceChangePreviewAttributesChangeResultsChangeType `json:"changeType,omitempty"`
+			TerritoryId *string                                                          `json:"territoryId,omitempty"`
+		} `json:"changeResults,omitempty"`
+	} `json:"attributes,omitempty"`
+	Id    string                             `json:"id"`
+	Links *ResourceLinks                     `json:"links,omitempty"`
+	Type  SubscriptionPriceChangePreviewType `json:"type"`
+}
+
+// SubscriptionPriceChangePreviewAttributesChangeResultsChangeType defines model for SubscriptionPriceChangePreview.Attributes.ChangeResults.ChangeType.
+type SubscriptionPriceChangePreviewAttributesChangeResultsChangeType string
+
+// SubscriptionPriceChangePreviewType defines model for SubscriptionPriceChangePreview.Type.
+type SubscriptionPriceChangePreviewType string
+
+// SubscriptionPriceChangePreviewCreateRequest defines model for SubscriptionPriceChangePreviewCreateRequest.
+type SubscriptionPriceChangePreviewCreateRequest struct {
+	Data struct {
+		Attributes *struct {
+			ProposedChanges *[]struct {
+				AdditionalPriceTiers *[]ProposedSubscriptionPriceTier `json:"additionalPriceTiers,omitempty"`
+				BasePricePointId     *string                          `json:"basePricePointId,omitempty"`
+				StartDate            *openapi_types.Date              `json:"startDate,omitempty"`
+				TerritoryId          *string                          `json:"territoryId,omitempty"`
+			} `json:"proposedChanges,omitempty"`
+		} `json:"attributes,omitempty"`
+		Relationships struct {
+			Subscription struct {
+				Data struct {
+					Id   string                                                                           `json:"id"`
+					Type SubscriptionPriceChangePreviewCreateRequestDataRelationshipsSubscriptionDataType `json:"type"`
+				} `json:"data"`
+			} `json:"subscription"`
+		} `json:"relationships"`
+		Type SubscriptionPriceChangePreviewCreateRequestDataType `json:"type"`
+	} `json:"data"`
+}
+
+// SubscriptionPriceChangePreviewCreateRequestDataRelationshipsSubscriptionDataType defines model for SubscriptionPriceChangePreviewCreateRequest.Data.Relationships.Subscription.Data.Type.
+type SubscriptionPriceChangePreviewCreateRequestDataRelationshipsSubscriptionDataType string
+
+// SubscriptionPriceChangePreviewCreateRequestDataType defines model for SubscriptionPriceChangePreviewCreateRequest.Data.Type.
+type SubscriptionPriceChangePreviewCreateRequestDataType string
+
+// SubscriptionPriceChangePreviewResponse defines model for SubscriptionPriceChangePreviewResponse.
+type SubscriptionPriceChangePreviewResponse struct {
+	Data  SubscriptionPriceChangePreview `json:"data"`
+	Links DocumentLinks                  `json:"links"`
+}
 
 // SubscriptionPriceCreateRequest defines model for SubscriptionPriceCreateRequest.
 type SubscriptionPriceCreateRequest struct {
@@ -93435,6 +94155,12 @@ type SubscriptionPriceCreateRequest struct {
 			StartDate            *openapi_types.Date   `json:"startDate,omitempty"`
 		} `json:"attributes,omitempty"`
 		Relationships struct {
+			AdditionalPriceTiers *struct {
+				Data *[]struct {
+					Id   string                                                                      `json:"id"`
+					Type SubscriptionPriceCreateRequestDataRelationshipsAdditionalPriceTiersDataType `json:"type"`
+				} `json:"data,omitempty"`
+			} `json:"additionalPriceTiers,omitempty"`
 			Subscription struct {
 				Data struct {
 					Id   string                                                              `json:"id"`
@@ -93456,7 +94182,11 @@ type SubscriptionPriceCreateRequest struct {
 		} `json:"relationships"`
 		Type SubscriptionPriceCreateRequestDataType `json:"type"`
 	} `json:"data"`
+	Included *[]SubscriptionPriceTierInlineCreate `json:"included,omitempty"`
 }
+
+// SubscriptionPriceCreateRequestDataRelationshipsAdditionalPriceTiersDataType defines model for SubscriptionPriceCreateRequest.Data.Relationships.AdditionalPriceTiers.Data.Type.
+type SubscriptionPriceCreateRequestDataRelationshipsAdditionalPriceTiersDataType string
 
 // SubscriptionPriceCreateRequestDataRelationshipsSubscriptionDataType defines model for SubscriptionPriceCreateRequest.Data.Relationships.Subscription.Data.Type.
 type SubscriptionPriceCreateRequestDataRelationshipsSubscriptionDataType string
@@ -93479,6 +94209,12 @@ type SubscriptionPriceInlineCreate struct {
 	} `json:"attributes,omitempty"`
 	Id            *string `json:"id,omitempty"`
 	Relationships *struct {
+		AdditionalPriceTiers *struct {
+			Data *[]struct {
+				Id   string                                                                 `json:"id"`
+				Type SubscriptionPriceInlineCreateRelationshipsAdditionalPriceTiersDataType `json:"type"`
+			} `json:"data,omitempty"`
+		} `json:"additionalPriceTiers,omitempty"`
 		Subscription *struct {
 			Data *struct {
 				Id   string                                                         `json:"id"`
@@ -93500,6 +94236,9 @@ type SubscriptionPriceInlineCreate struct {
 	} `json:"relationships,omitempty"`
 	Type SubscriptionPriceInlineCreateType `json:"type"`
 }
+
+// SubscriptionPriceInlineCreateRelationshipsAdditionalPriceTiersDataType defines model for SubscriptionPriceInlineCreate.Relationships.AdditionalPriceTiers.Data.Type.
+type SubscriptionPriceInlineCreateRelationshipsAdditionalPriceTiersDataType string
 
 // SubscriptionPriceInlineCreateRelationshipsSubscriptionDataType defines model for SubscriptionPriceInlineCreate.Relationships.Subscription.Data.Type.
 type SubscriptionPriceInlineCreateRelationshipsSubscriptionDataType string
@@ -93572,6 +94311,126 @@ type SubscriptionPriceResponse struct {
 // SubscriptionPriceResponse_Included_Item defines model for SubscriptionPriceResponse.included.Item.
 type SubscriptionPriceResponse_Included_Item struct {
 	union json.RawMessage
+}
+
+// SubscriptionPriceTier defines model for SubscriptionPriceTier.
+type SubscriptionPriceTier struct {
+	Attributes *struct {
+		MinQuantity *int `json:"minQuantity,omitempty"`
+	} `json:"attributes,omitempty"`
+	Id            string         `json:"id"`
+	Links         *ResourceLinks `json:"links,omitempty"`
+	Relationships *struct {
+		SubscriptionPricePoint *struct {
+			Data *struct {
+				Id   string                                                           `json:"id"`
+				Type SubscriptionPriceTierRelationshipsSubscriptionPricePointDataType `json:"type"`
+			} `json:"data,omitempty"`
+		} `json:"subscriptionPricePoint,omitempty"`
+	} `json:"relationships,omitempty"`
+	Type SubscriptionPriceTierType `json:"type"`
+}
+
+// SubscriptionPriceTierRelationshipsSubscriptionPricePointDataType defines model for SubscriptionPriceTier.Relationships.SubscriptionPricePoint.Data.Type.
+type SubscriptionPriceTierRelationshipsSubscriptionPricePointDataType string
+
+// SubscriptionPriceTierType defines model for SubscriptionPriceTier.Type.
+type SubscriptionPriceTierType string
+
+// SubscriptionPriceTierEqualization defines model for SubscriptionPriceTierEqualization.
+type SubscriptionPriceTierEqualization struct {
+	Attributes *struct {
+		EqualizedPrices *[]SubscriptionEqualizedPriceTiersForTerritory `json:"equalizedPrices,omitempty"`
+	} `json:"attributes,omitempty"`
+	Id            string         `json:"id"`
+	Links         *ResourceLinks `json:"links,omitempty"`
+	Relationships *struct {
+		PriceTierPricePoints *struct {
+			Data *[]struct {
+				Id   string                                                                     `json:"id"`
+				Type SubscriptionPriceTierEqualizationRelationshipsPriceTierPricePointsDataType `json:"type"`
+			} `json:"data,omitempty"`
+			Meta *PagingInformation `json:"meta,omitempty"`
+		} `json:"priceTierPricePoints,omitempty"`
+	} `json:"relationships,omitempty"`
+	Type SubscriptionPriceTierEqualizationType `json:"type"`
+}
+
+// SubscriptionPriceTierEqualizationRelationshipsPriceTierPricePointsDataType defines model for SubscriptionPriceTierEqualization.Relationships.PriceTierPricePoints.Data.Type.
+type SubscriptionPriceTierEqualizationRelationshipsPriceTierPricePointsDataType string
+
+// SubscriptionPriceTierEqualizationType defines model for SubscriptionPriceTierEqualization.Type.
+type SubscriptionPriceTierEqualizationType string
+
+// SubscriptionPriceTierEqualizationCreateRequest defines model for SubscriptionPriceTierEqualizationCreateRequest.
+type SubscriptionPriceTierEqualizationCreateRequest struct {
+	Data struct {
+		Attributes *struct {
+			AdditionalPriceTiers *[]ProposedSubscriptionPriceTier `json:"additionalPriceTiers,omitempty"`
+		} `json:"attributes,omitempty"`
+		Relationships struct {
+			BasePricePoint struct {
+				Data struct {
+					Id   string                                                                                `json:"id"`
+					Type SubscriptionPriceTierEqualizationCreateRequestDataRelationshipsBasePricePointDataType `json:"type"`
+				} `json:"data"`
+			} `json:"basePricePoint"`
+			Subscription struct {
+				Data struct {
+					Id   string                                                                              `json:"id"`
+					Type SubscriptionPriceTierEqualizationCreateRequestDataRelationshipsSubscriptionDataType `json:"type"`
+				} `json:"data"`
+			} `json:"subscription"`
+		} `json:"relationships"`
+		Type SubscriptionPriceTierEqualizationCreateRequestDataType `json:"type"`
+	} `json:"data"`
+}
+
+// SubscriptionPriceTierEqualizationCreateRequestDataRelationshipsBasePricePointDataType defines model for SubscriptionPriceTierEqualizationCreateRequest.Data.Relationships.BasePricePoint.Data.Type.
+type SubscriptionPriceTierEqualizationCreateRequestDataRelationshipsBasePricePointDataType string
+
+// SubscriptionPriceTierEqualizationCreateRequestDataRelationshipsSubscriptionDataType defines model for SubscriptionPriceTierEqualizationCreateRequest.Data.Relationships.Subscription.Data.Type.
+type SubscriptionPriceTierEqualizationCreateRequestDataRelationshipsSubscriptionDataType string
+
+// SubscriptionPriceTierEqualizationCreateRequestDataType defines model for SubscriptionPriceTierEqualizationCreateRequest.Data.Type.
+type SubscriptionPriceTierEqualizationCreateRequestDataType string
+
+// SubscriptionPriceTierEqualizationResponse defines model for SubscriptionPriceTierEqualizationResponse.
+type SubscriptionPriceTierEqualizationResponse struct {
+	Data     SubscriptionPriceTierEqualization `json:"data"`
+	Included *[]SubscriptionPricePoint         `json:"included,omitempty"`
+	Links    DocumentLinks                     `json:"links"`
+}
+
+// SubscriptionPriceTierInlineCreate defines model for SubscriptionPriceTierInlineCreate.
+type SubscriptionPriceTierInlineCreate struct {
+	Attributes *struct {
+		MinQuantity *int `json:"minQuantity,omitempty"`
+	} `json:"attributes,omitempty"`
+	Id            *string `json:"id,omitempty"`
+	Relationships *struct {
+		SubscriptionPricePoint *struct {
+			Data *struct {
+				Id   string                                                                       `json:"id"`
+				Type SubscriptionPriceTierInlineCreateRelationshipsSubscriptionPricePointDataType `json:"type"`
+			} `json:"data,omitempty"`
+		} `json:"subscriptionPricePoint,omitempty"`
+	} `json:"relationships,omitempty"`
+	Type SubscriptionPriceTierInlineCreateType `json:"type"`
+}
+
+// SubscriptionPriceTierInlineCreateRelationshipsSubscriptionPricePointDataType defines model for SubscriptionPriceTierInlineCreate.Relationships.SubscriptionPricePoint.Data.Type.
+type SubscriptionPriceTierInlineCreateRelationshipsSubscriptionPricePointDataType string
+
+// SubscriptionPriceTierInlineCreateType defines model for SubscriptionPriceTierInlineCreate.Type.
+type SubscriptionPriceTierInlineCreateType string
+
+// SubscriptionPriceTiersResponse defines model for SubscriptionPriceTiersResponse.
+type SubscriptionPriceTiersResponse struct {
+	Data     []SubscriptionPriceTier   `json:"data"`
+	Included *[]SubscriptionPricePoint `json:"included,omitempty"`
+	Links    PagedDocumentLinks        `json:"links"`
+	Meta     *PagingInformation        `json:"meta,omitempty"`
 }
 
 // SubscriptionPricesResponse defines model for SubscriptionPricesResponse.
@@ -103108,6 +103967,90 @@ type SubscriptionPricePointsEqualizationsGetToManyRelatedParamsFieldsTerritories
 // SubscriptionPricePointsEqualizationsGetToManyRelatedParamsInclude defines parameters for SubscriptionPricePointsEqualizationsGetToManyRelated.
 type SubscriptionPricePointsEqualizationsGetToManyRelatedParamsInclude string
 
+// SubscriptionPriceTierEqualizationsCreateInstanceParams defines parameters for SubscriptionPriceTierEqualizationsCreateInstance.
+type SubscriptionPriceTierEqualizationsCreateInstanceParams struct {
+	// FieldsSubscriptionPricePoints the fields to include for returned resources of type subscriptionPricePoints
+	FieldsSubscriptionPricePoints *[]SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePoints `form:"fields[subscriptionPricePoints],omitempty" json:"fields[subscriptionPricePoints],omitempty"`
+
+	// Include comma-separated list of relationships to include
+	Include *[]SubscriptionPriceTierEqualizationsCreateInstanceParamsInclude `form:"include,omitempty" json:"include,omitempty"`
+
+	// LimitPriceTierPricePoints maximum number of related priceTierPricePoints returned (when they are included)
+	LimitPriceTierPricePoints *int `form:"limit[priceTierPricePoints],omitempty" json:"limit[priceTierPricePoints],omitempty"`
+
+	// FieldsSubscriptionPriceTierEqualizations the fields to include for returned resources of type subscriptionPriceTierEqualizations
+	FieldsSubscriptionPriceTierEqualizations *[]SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPriceTierEqualizations `form:"fields[subscriptionPriceTierEqualizations],omitempty" json:"fields[subscriptionPriceTierEqualizations],omitempty"`
+}
+
+// SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePoints defines parameters for SubscriptionPriceTierEqualizationsCreateInstance.
+type SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPricePoints string
+
+// SubscriptionPriceTierEqualizationsCreateInstanceParamsInclude defines parameters for SubscriptionPriceTierEqualizationsCreateInstance.
+type SubscriptionPriceTierEqualizationsCreateInstanceParamsInclude string
+
+// SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPriceTierEqualizations defines parameters for SubscriptionPriceTierEqualizationsCreateInstance.
+type SubscriptionPriceTierEqualizationsCreateInstanceParamsFieldsSubscriptionPriceTierEqualizations string
+
+// SubscriptionPriceTiersGetCollectionParams defines parameters for SubscriptionPriceTiersGetCollection.
+type SubscriptionPriceTiersGetCollectionParams struct {
+	// FilterSubscription filter by subscription
+	FilterSubscription []string `form:"filter[subscription]" json:"filter[subscription]"`
+
+	// FilterTerritory filter by territory
+	FilterTerritory *[]string `form:"filter[territory],omitempty" json:"filter[territory],omitempty"`
+
+	// FieldsSubscriptionPriceTiers the fields to include for returned resources of type subscriptionPriceTiers
+	FieldsSubscriptionPriceTiers *[]SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPriceTiers `form:"fields[subscriptionPriceTiers],omitempty" json:"fields[subscriptionPriceTiers],omitempty"`
+
+	// FieldsSubscriptionPricePoints the fields to include for returned resources of type subscriptionPricePoints
+	FieldsSubscriptionPricePoints *[]SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePoints `form:"fields[subscriptionPricePoints],omitempty" json:"fields[subscriptionPricePoints],omitempty"`
+
+	// Limit maximum resources per page
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Include comma-separated list of relationships to include
+	Include *[]SubscriptionPriceTiersGetCollectionParamsInclude `form:"include,omitempty" json:"include,omitempty"`
+}
+
+// SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPriceTiers defines parameters for SubscriptionPriceTiersGetCollection.
+type SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPriceTiers string
+
+// SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePoints defines parameters for SubscriptionPriceTiersGetCollection.
+type SubscriptionPriceTiersGetCollectionParamsFieldsSubscriptionPricePoints string
+
+// SubscriptionPriceTiersGetCollectionParamsInclude defines parameters for SubscriptionPriceTiersGetCollection.
+type SubscriptionPriceTiersGetCollectionParamsInclude string
+
+// SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParams defines parameters for SubscriptionPricesAdditionalPriceTiersGetToManyRelated.
+type SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParams struct {
+	// FilterSubscription filter by subscription
+	FilterSubscription *[]string `form:"filter[subscription],omitempty" json:"filter[subscription],omitempty"`
+
+	// FilterTerritory filter by territory
+	FilterTerritory *[]string `form:"filter[territory],omitempty" json:"filter[territory],omitempty"`
+
+	// FieldsSubscriptionPriceTiers the fields to include for returned resources of type subscriptionPriceTiers
+	FieldsSubscriptionPriceTiers *[]SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPriceTiers `form:"fields[subscriptionPriceTiers],omitempty" json:"fields[subscriptionPriceTiers],omitempty"`
+
+	// FieldsSubscriptionPricePoints the fields to include for returned resources of type subscriptionPricePoints
+	FieldsSubscriptionPricePoints *[]SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePoints `form:"fields[subscriptionPricePoints],omitempty" json:"fields[subscriptionPricePoints],omitempty"`
+
+	// Limit maximum resources per page
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Include comma-separated list of relationships to include
+	Include *[]SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsInclude `form:"include,omitempty" json:"include,omitempty"`
+}
+
+// SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPriceTiers defines parameters for SubscriptionPricesAdditionalPriceTiersGetToManyRelated.
+type SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPriceTiers string
+
+// SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePoints defines parameters for SubscriptionPricesAdditionalPriceTiersGetToManyRelated.
+type SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsFieldsSubscriptionPricePoints string
+
+// SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsInclude defines parameters for SubscriptionPricesAdditionalPriceTiersGetToManyRelated.
+type SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParamsInclude string
+
 // SubscriptionPromotionalOffersGetInstanceParams defines parameters for SubscriptionPromotionalOffersGetInstance.
 type SubscriptionPromotionalOffersGetInstanceParams struct {
 	// FieldsSubscriptionPromotionalOffers the fields to include for returned resources of type subscriptionPromotionalOffers
@@ -103483,11 +104426,17 @@ type SubscriptionsPricesGetToManyRelatedParams struct {
 	// FieldsSubscriptionPricePoints the fields to include for returned resources of type subscriptionPricePoints
 	FieldsSubscriptionPricePoints *[]SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPricePoints `form:"fields[subscriptionPricePoints],omitempty" json:"fields[subscriptionPricePoints],omitempty"`
 
+	// FieldsSubscriptionPriceTiers the fields to include for returned resources of type subscriptionPriceTiers
+	FieldsSubscriptionPriceTiers *[]SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPriceTiers `form:"fields[subscriptionPriceTiers],omitempty" json:"fields[subscriptionPriceTiers],omitempty"`
+
 	// Limit maximum resources per page
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// Include comma-separated list of relationships to include
 	Include *[]SubscriptionsPricesGetToManyRelatedParamsInclude `form:"include,omitempty" json:"include,omitempty"`
+
+	// LimitAdditionalPriceTiers maximum number of related additionalPriceTiers returned (when they are included)
+	LimitAdditionalPriceTiers *int `form:"limit[additionalPriceTiers],omitempty" json:"limit[additionalPriceTiers],omitempty"`
 }
 
 // SubscriptionsPricesGetToManyRelatedParamsFilterPlanType defines parameters for SubscriptionsPricesGetToManyRelated.
@@ -103501,6 +104450,9 @@ type SubscriptionsPricesGetToManyRelatedParamsFieldsTerritories string
 
 // SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPricePoints defines parameters for SubscriptionsPricesGetToManyRelated.
 type SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPricePoints string
+
+// SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPriceTiers defines parameters for SubscriptionsPricesGetToManyRelated.
+type SubscriptionsPricesGetToManyRelatedParamsFieldsSubscriptionPriceTiers string
 
 // SubscriptionsPricesGetToManyRelatedParamsInclude defines parameters for SubscriptionsPricesGetToManyRelated.
 type SubscriptionsPricesGetToManyRelatedParamsInclude string
@@ -105286,6 +106238,12 @@ type SubscriptionPlanAvailabilitiesUpdateInstanceJSONRequestBody = SubscriptionP
 
 // SubscriptionPlanAvailabilitiesAvailableTerritoriesReplaceToManyRelationshipJSONRequestBody defines body for SubscriptionPlanAvailabilitiesAvailableTerritoriesReplaceToManyRelationship for application/json ContentType.
 type SubscriptionPlanAvailabilitiesAvailableTerritoriesReplaceToManyRelationshipJSONRequestBody = SubscriptionPlanAvailabilityAvailableTerritoriesLinkagesRequest
+
+// SubscriptionPriceChangePreviewsCreateInstanceJSONRequestBody defines body for SubscriptionPriceChangePreviewsCreateInstance for application/json ContentType.
+type SubscriptionPriceChangePreviewsCreateInstanceJSONRequestBody = SubscriptionPriceChangePreviewCreateRequest
+
+// SubscriptionPriceTierEqualizationsCreateInstanceJSONRequestBody defines body for SubscriptionPriceTierEqualizationsCreateInstance for application/json ContentType.
+type SubscriptionPriceTierEqualizationsCreateInstanceJSONRequestBody = SubscriptionPriceTierEqualizationCreateRequest
 
 // SubscriptionPricesCreateInstanceJSONRequestBody defines body for SubscriptionPricesCreateInstance for application/json ContentType.
 type SubscriptionPricesCreateInstanceJSONRequestBody = SubscriptionPriceCreateRequest
@@ -129765,6 +130723,40 @@ func (t *SubscriptionPriceResponse_Included_Item) MergeSubscriptionPricePoint(v 
 	return err
 }
 
+// AsSubscriptionPriceTier returns the union data inside the SubscriptionPriceResponse_Included_Item as a SubscriptionPriceTier
+func (t SubscriptionPriceResponse_Included_Item) AsSubscriptionPriceTier() (SubscriptionPriceTier, error) {
+	var body SubscriptionPriceTier
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSubscriptionPriceTier overwrites any union data inside the SubscriptionPriceResponse_Included_Item as the provided SubscriptionPriceTier
+func (t *SubscriptionPriceResponse_Included_Item) FromSubscriptionPriceTier(v SubscriptionPriceTier) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"subscriptionPriceTiers"}`))
+	t.union = b
+	return err
+}
+
+// MergeSubscriptionPriceTier performs a merge with any union data inside the SubscriptionPriceResponse_Included_Item, using the provided SubscriptionPriceTier
+func (t *SubscriptionPriceResponse_Included_Item) MergeSubscriptionPriceTier(v SubscriptionPriceTier) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"subscriptionPriceTiers"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsTerritory returns the union data inside the SubscriptionPriceResponse_Included_Item as a Territory
 func (t SubscriptionPriceResponse_Included_Item) AsTerritory() (Territory, error) {
 	var body Territory
@@ -129815,6 +130807,8 @@ func (t SubscriptionPriceResponse_Included_Item) ValueByDiscriminator() (any, er
 	switch discriminator {
 	case "subscriptionPricePoints":
 		return t.AsSubscriptionPricePoint()
+	case "subscriptionPriceTiers":
+		return t.AsSubscriptionPriceTier()
 	case "territories":
 		return t.AsTerritory()
 	default:
@@ -129857,6 +130851,40 @@ func (t *SubscriptionPricesResponse_Included_Item) MergeSubscriptionPricePoint(v
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"type":"subscriptionPricePoints"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsSubscriptionPriceTier returns the union data inside the SubscriptionPricesResponse_Included_Item as a SubscriptionPriceTier
+func (t SubscriptionPricesResponse_Included_Item) AsSubscriptionPriceTier() (SubscriptionPriceTier, error) {
+	var body SubscriptionPriceTier
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSubscriptionPriceTier overwrites any union data inside the SubscriptionPricesResponse_Included_Item as the provided SubscriptionPriceTier
+func (t *SubscriptionPricesResponse_Included_Item) FromSubscriptionPriceTier(v SubscriptionPriceTier) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"subscriptionPriceTiers"}`))
+	t.union = b
+	return err
+}
+
+// MergeSubscriptionPriceTier performs a merge with any union data inside the SubscriptionPricesResponse_Included_Item, using the provided SubscriptionPriceTier
+func (t *SubscriptionPricesResponse_Included_Item) MergeSubscriptionPriceTier(v SubscriptionPriceTier) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"subscriptionPriceTiers"}`))
 	if err != nil {
 		return err
 	}
@@ -129916,6 +130944,8 @@ func (t SubscriptionPricesResponse_Included_Item) ValueByDiscriminator() (any, e
 	switch discriminator {
 	case "subscriptionPricePoints":
 		return t.AsSubscriptionPricePoint()
+	case "subscriptionPriceTiers":
+		return t.AsSubscriptionPriceTier()
 	case "territories":
 		return t.AsTerritory()
 	default:
@@ -130509,6 +131539,40 @@ func (t *SubscriptionResponse_Included_Item) MergeSubscriptionPlanAvailability(v
 	return err
 }
 
+// AsSubscriptionPriceTier returns the union data inside the SubscriptionResponse_Included_Item as a SubscriptionPriceTier
+func (t SubscriptionResponse_Included_Item) AsSubscriptionPriceTier() (SubscriptionPriceTier, error) {
+	var body SubscriptionPriceTier
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSubscriptionPriceTier overwrites any union data inside the SubscriptionResponse_Included_Item as the provided SubscriptionPriceTier
+func (t *SubscriptionResponse_Included_Item) FromSubscriptionPriceTier(v SubscriptionPriceTier) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"subscriptionPriceTiers"}`))
+	t.union = b
+	return err
+}
+
+// MergeSubscriptionPriceTier performs a merge with any union data inside the SubscriptionResponse_Included_Item, using the provided SubscriptionPriceTier
+func (t *SubscriptionResponse_Included_Item) MergeSubscriptionPriceTier(v SubscriptionPriceTier) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"subscriptionPriceTiers"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsSubscriptionPrice returns the union data inside the SubscriptionResponse_Included_Item as a SubscriptionPrice
 func (t SubscriptionResponse_Included_Item) AsSubscriptionPrice() (SubscriptionPrice, error) {
 	var body SubscriptionPrice
@@ -130681,6 +131745,8 @@ func (t SubscriptionResponse_Included_Item) ValueByDiscriminator() (any, error) 
 		return t.AsSubscriptionOfferCode()
 	case "subscriptionPlanAvailabilities":
 		return t.AsSubscriptionPlanAvailability()
+	case "subscriptionPriceTiers":
+		return t.AsSubscriptionPriceTier()
 	case "subscriptionPrices":
 		return t.AsSubscriptionPrice()
 	case "subscriptionPromotionalOffers":
@@ -130701,6 +131767,32 @@ func (t SubscriptionResponse_Included_Item) MarshalJSON() ([]byte, error) {
 
 func (t *SubscriptionResponse_Included_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsSubscriptionPriceTierInlineCreate returns the union data inside the SubscriptionUpdateRequest_Included_Item as a SubscriptionPriceTierInlineCreate
+func (t SubscriptionUpdateRequest_Included_Item) AsSubscriptionPriceTierInlineCreate() (SubscriptionPriceTierInlineCreate, error) {
+	var body SubscriptionPriceTierInlineCreate
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSubscriptionPriceTierInlineCreate overwrites any union data inside the SubscriptionUpdateRequest_Included_Item as the provided SubscriptionPriceTierInlineCreate
+func (t *SubscriptionUpdateRequest_Included_Item) FromSubscriptionPriceTierInlineCreate(v SubscriptionPriceTierInlineCreate) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSubscriptionPriceTierInlineCreate performs a merge with any union data inside the SubscriptionUpdateRequest_Included_Item, using the provided SubscriptionPriceTierInlineCreate
+func (t *SubscriptionUpdateRequest_Included_Item) MergeSubscriptionPriceTierInlineCreate(v SubscriptionPriceTierInlineCreate) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
 	return err
 }
 
@@ -131440,6 +132532,40 @@ func (t *SubscriptionsResponse_Included_Item) MergeSubscriptionPlanAvailability(
 	return err
 }
 
+// AsSubscriptionPriceTier returns the union data inside the SubscriptionsResponse_Included_Item as a SubscriptionPriceTier
+func (t SubscriptionsResponse_Included_Item) AsSubscriptionPriceTier() (SubscriptionPriceTier, error) {
+	var body SubscriptionPriceTier
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSubscriptionPriceTier overwrites any union data inside the SubscriptionsResponse_Included_Item as the provided SubscriptionPriceTier
+func (t *SubscriptionsResponse_Included_Item) FromSubscriptionPriceTier(v SubscriptionPriceTier) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"subscriptionPriceTiers"}`))
+	t.union = b
+	return err
+}
+
+// MergeSubscriptionPriceTier performs a merge with any union data inside the SubscriptionsResponse_Included_Item, using the provided SubscriptionPriceTier
+func (t *SubscriptionsResponse_Included_Item) MergeSubscriptionPriceTier(v SubscriptionPriceTier) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"subscriptionPriceTiers"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsSubscriptionPrice returns the union data inside the SubscriptionsResponse_Included_Item as a SubscriptionPrice
 func (t SubscriptionsResponse_Included_Item) AsSubscriptionPrice() (SubscriptionPrice, error) {
 	var body SubscriptionPrice
@@ -131612,6 +132738,8 @@ func (t SubscriptionsResponse_Included_Item) ValueByDiscriminator() (any, error)
 		return t.AsSubscriptionOfferCode()
 	case "subscriptionPlanAvailabilities":
 		return t.AsSubscriptionPlanAvailability()
+	case "subscriptionPriceTiers":
+		return t.AsSubscriptionPriceTier()
 	case "subscriptionPrices":
 		return t.AsSubscriptionPrice()
 	case "subscriptionPromotionalOffers":
@@ -134381,8 +135509,27 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	SubscriptionPlanAvailabilitiesAvailableTerritoriesReplaceToManyRelationship(ctx context.Context, id string, body SubscriptionPlanAvailabilitiesAvailableTerritoriesReplaceToManyRelationshipJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// SubscriptionPriceChangePreviewsCreateInstanceWithBody performs a POST /v1/subscriptionPriceChangePreviews (the `SubscriptionPriceChangePreviewsCreateInstance` operationId) request,
+	// with any type of body and a specified content type.
+	SubscriptionPriceChangePreviewsCreateInstanceWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SubscriptionPriceChangePreviewsCreateInstance performs a POST /v1/subscriptionPriceChangePreviews (the `SubscriptionPriceChangePreviewsCreateInstance` operationId) request.
+	// Takes a body of the `application/json` content type.
+	SubscriptionPriceChangePreviewsCreateInstance(ctx context.Context, body SubscriptionPriceChangePreviewsCreateInstanceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// SubscriptionPricePointsEqualizationsGetToManyRelated performs a GET /v1/subscriptionPricePoints/{id}/equalizations (the `SubscriptionPricePointsEqualizationsGetToManyRelated` operationId) request.
 	SubscriptionPricePointsEqualizationsGetToManyRelated(ctx context.Context, id string, params *SubscriptionPricePointsEqualizationsGetToManyRelatedParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SubscriptionPriceTierEqualizationsCreateInstanceWithBody performs a POST /v1/subscriptionPriceTierEqualizations (the `SubscriptionPriceTierEqualizationsCreateInstance` operationId) request,
+	// with any type of body and a specified content type.
+	SubscriptionPriceTierEqualizationsCreateInstanceWithBody(ctx context.Context, params *SubscriptionPriceTierEqualizationsCreateInstanceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SubscriptionPriceTierEqualizationsCreateInstance performs a POST /v1/subscriptionPriceTierEqualizations (the `SubscriptionPriceTierEqualizationsCreateInstance` operationId) request.
+	// Takes a body of the `application/json` content type.
+	SubscriptionPriceTierEqualizationsCreateInstance(ctx context.Context, params *SubscriptionPriceTierEqualizationsCreateInstanceParams, body SubscriptionPriceTierEqualizationsCreateInstanceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SubscriptionPriceTiersGetCollection performs a GET /v1/subscriptionPriceTiers (the `SubscriptionPriceTiersGetCollection` operationId) request.
+	SubscriptionPriceTiersGetCollection(ctx context.Context, params *SubscriptionPriceTiersGetCollectionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SubscriptionPricesCreateInstanceWithBody performs a POST /v1/subscriptionPrices (the `SubscriptionPricesCreateInstance` operationId) request,
 	// with any type of body and a specified content type.
@@ -134394,6 +135541,9 @@ type ClientInterface interface {
 
 	// SubscriptionPricesDeleteInstance performs a DELETE /v1/subscriptionPrices/{id} (the `SubscriptionPricesDeleteInstance` operationId) request.
 	SubscriptionPricesDeleteInstance(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SubscriptionPricesAdditionalPriceTiersGetToManyRelated performs a GET /v1/subscriptionPrices/{id}/additionalPriceTiers (the `SubscriptionPricesAdditionalPriceTiersGetToManyRelated` operationId) request.
+	SubscriptionPricesAdditionalPriceTiersGetToManyRelated(ctx context.Context, id string, params *SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SubscriptionPromotionalOffersCreateInstanceWithBody performs a POST /v1/subscriptionPromotionalOffers (the `SubscriptionPromotionalOffersCreateInstance` operationId) request,
 	// with any type of body and a specified content type.
@@ -144784,9 +145934,78 @@ func (c *Client) SubscriptionPlanAvailabilitiesAvailableTerritoriesReplaceToMany
 	return c.Client.Do(req)
 }
 
+// SubscriptionPriceChangePreviewsCreateInstanceWithBody performs a POST /v1/subscriptionPriceChangePreviews (the `SubscriptionPriceChangePreviewsCreateInstance` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) SubscriptionPriceChangePreviewsCreateInstanceWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSubscriptionPriceChangePreviewsCreateInstanceRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SubscriptionPriceChangePreviewsCreateInstance performs a POST /v1/subscriptionPriceChangePreviews (the `SubscriptionPriceChangePreviewsCreateInstance` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) SubscriptionPriceChangePreviewsCreateInstance(ctx context.Context, body SubscriptionPriceChangePreviewsCreateInstanceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSubscriptionPriceChangePreviewsCreateInstanceRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // SubscriptionPricePointsEqualizationsGetToManyRelated performs a GET /v1/subscriptionPricePoints/{id}/equalizations (the `SubscriptionPricePointsEqualizationsGetToManyRelated` operationId) request.
 func (c *Client) SubscriptionPricePointsEqualizationsGetToManyRelated(ctx context.Context, id string, params *SubscriptionPricePointsEqualizationsGetToManyRelatedParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSubscriptionPricePointsEqualizationsGetToManyRelatedRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SubscriptionPriceTierEqualizationsCreateInstanceWithBody performs a POST /v1/subscriptionPriceTierEqualizations (the `SubscriptionPriceTierEqualizationsCreateInstance` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) SubscriptionPriceTierEqualizationsCreateInstanceWithBody(ctx context.Context, params *SubscriptionPriceTierEqualizationsCreateInstanceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSubscriptionPriceTierEqualizationsCreateInstanceRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SubscriptionPriceTierEqualizationsCreateInstance performs a POST /v1/subscriptionPriceTierEqualizations (the `SubscriptionPriceTierEqualizationsCreateInstance` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) SubscriptionPriceTierEqualizationsCreateInstance(ctx context.Context, params *SubscriptionPriceTierEqualizationsCreateInstanceParams, body SubscriptionPriceTierEqualizationsCreateInstanceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSubscriptionPriceTierEqualizationsCreateInstanceRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SubscriptionPriceTiersGetCollection performs a GET /v1/subscriptionPriceTiers (the `SubscriptionPriceTiersGetCollection` operationId) request.
+func (c *Client) SubscriptionPriceTiersGetCollection(ctx context.Context, params *SubscriptionPriceTiersGetCollectionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSubscriptionPriceTiersGetCollectionRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -144828,6 +146047,19 @@ func (c *Client) SubscriptionPricesCreateInstance(ctx context.Context, body Subs
 // SubscriptionPricesDeleteInstance performs a DELETE /v1/subscriptionPrices/{id} (the `SubscriptionPricesDeleteInstance` operationId) request.
 func (c *Client) SubscriptionPricesDeleteInstance(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSubscriptionPricesDeleteInstanceRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SubscriptionPricesAdditionalPriceTiersGetToManyRelated performs a GET /v1/subscriptionPrices/{id}/additionalPriceTiers (the `SubscriptionPricesAdditionalPriceTiersGetToManyRelated` operationId) request.
+func (c *Client) SubscriptionPricesAdditionalPriceTiersGetToManyRelated(ctx context.Context, id string, params *SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSubscriptionPricesAdditionalPriceTiersGetToManyRelatedRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -187980,6 +189212,46 @@ func NewSubscriptionPlanAvailabilitiesAvailableTerritoriesReplaceToManyRelations
 	return req, nil
 }
 
+// NewSubscriptionPriceChangePreviewsCreateInstanceRequest calls the generic SubscriptionPriceChangePreviewsCreateInstance builder with application/json body
+func NewSubscriptionPriceChangePreviewsCreateInstanceRequest(server string, body SubscriptionPriceChangePreviewsCreateInstanceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSubscriptionPriceChangePreviewsCreateInstanceRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewSubscriptionPriceChangePreviewsCreateInstanceRequestWithBody constructs an http.Request for the SubscriptionPriceChangePreviewsCreateInstance method, with any body, and a specified content type
+func NewSubscriptionPriceChangePreviewsCreateInstanceRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/subscriptionPriceChangePreviews"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewSubscriptionPricePointsEqualizationsGetToManyRelatedRequest constructs an http.Request for the SubscriptionPricePointsEqualizationsGetToManyRelated method
 func NewSubscriptionPricePointsEqualizationsGetToManyRelatedRequest(server string, id string, params *SubscriptionPricePointsEqualizationsGetToManyRelatedParams) (*http.Request, error) {
 	var err error
@@ -188125,6 +189397,223 @@ func NewSubscriptionPricePointsEqualizationsGetToManyRelatedRequest(server strin
 	return req, nil
 }
 
+// NewSubscriptionPriceTierEqualizationsCreateInstanceRequest calls the generic SubscriptionPriceTierEqualizationsCreateInstance builder with application/json body
+func NewSubscriptionPriceTierEqualizationsCreateInstanceRequest(server string, params *SubscriptionPriceTierEqualizationsCreateInstanceParams, body SubscriptionPriceTierEqualizationsCreateInstanceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSubscriptionPriceTierEqualizationsCreateInstanceRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewSubscriptionPriceTierEqualizationsCreateInstanceRequestWithBody constructs an http.Request for the SubscriptionPriceTierEqualizationsCreateInstance method, with any body, and a specified content type
+func NewSubscriptionPriceTierEqualizationsCreateInstanceRequestWithBody(server string, params *SubscriptionPriceTierEqualizationsCreateInstanceParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/subscriptionPriceTierEqualizations"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.FieldsSubscriptionPricePoints != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "fields[subscriptionPricePoints]", *params.FieldsSubscriptionPricePoints, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Include != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "include", *params.Include, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.LimitPriceTierPricePoints != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit[priceTierPricePoints]", *params.LimitPriceTierPricePoints, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FieldsSubscriptionPriceTierEqualizations != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "fields[subscriptionPriceTierEqualizations]", *params.FieldsSubscriptionPriceTierEqualizations, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSubscriptionPriceTiersGetCollectionRequest constructs an http.Request for the SubscriptionPriceTiersGetCollection method
+func NewSubscriptionPriceTiersGetCollectionRequest(server string, params *SubscriptionPriceTiersGetCollectionParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/subscriptionPriceTiers"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.FilterSubscription != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "filter[subscription]", params.FilterSubscription, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterTerritory != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "filter[territory]", *params.FilterTerritory, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FieldsSubscriptionPriceTiers != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "fields[subscriptionPriceTiers]", *params.FieldsSubscriptionPriceTiers, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FieldsSubscriptionPricePoints != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "fields[subscriptionPricePoints]", *params.FieldsSubscriptionPricePoints, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Include != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "include", *params.Include, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewSubscriptionPricesCreateInstanceRequest calls the generic SubscriptionPricesCreateInstance builder with application/json body
 func NewSubscriptionPricesCreateInstanceRequest(server string, body SubscriptionPricesCreateInstanceJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -188192,6 +189681,127 @@ func NewSubscriptionPricesDeleteInstanceRequest(server string, id string) (*http
 	}
 
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSubscriptionPricesAdditionalPriceTiersGetToManyRelatedRequest constructs an http.Request for the SubscriptionPricesAdditionalPriceTiersGetToManyRelated method
+func NewSubscriptionPricesAdditionalPriceTiersGetToManyRelatedRequest(server string, id string, params *SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/subscriptionPrices/" + pathParam0 + "/additionalPriceTiers"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.FilterSubscription != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "filter[subscription]", *params.FilterSubscription, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterTerritory != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "filter[territory]", *params.FilterTerritory, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FieldsSubscriptionPriceTiers != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "fields[subscriptionPriceTiers]", *params.FieldsSubscriptionPriceTiers, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FieldsSubscriptionPricePoints != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "fields[subscriptionPricePoints]", *params.FieldsSubscriptionPricePoints, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Include != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "include", *params.Include, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -189821,6 +191431,18 @@ func NewSubscriptionsPricesGetToManyRelatedRequest(server string, id string, par
 
 		}
 
+		if params.FieldsSubscriptionPriceTiers != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "fields[subscriptionPriceTiers]", *params.FieldsSubscriptionPriceTiers, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Limit != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
@@ -189836,6 +191458,18 @@ func NewSubscriptionsPricesGetToManyRelatedRequest(server string, id string, par
 		if params.Include != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "include", *params.Include, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.LimitAdditionalPriceTiers != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit[additionalPriceTiers]", *params.LimitAdditionalPriceTiers, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -200733,10 +202367,35 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	SubscriptionPlanAvailabilitiesAvailableTerritoriesReplaceToManyRelationshipWithResponse(ctx context.Context, id string, body SubscriptionPlanAvailabilitiesAvailableTerritoriesReplaceToManyRelationshipJSONRequestBody, reqEditors ...RequestEditorFn) (*SubscriptionPlanAvailabilitiesAvailableTerritoriesReplaceToManyRelationshipResponse, error)
 
+	// SubscriptionPriceChangePreviewsCreateInstanceWithBodyWithResponse performs a POST /v1/subscriptionPriceChangePreviews (the `SubscriptionPriceChangePreviewsCreateInstance` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	SubscriptionPriceChangePreviewsCreateInstanceWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SubscriptionPriceChangePreviewsCreateInstanceResponse, error)
+
+	// SubscriptionPriceChangePreviewsCreateInstanceWithResponse performs a POST /v1/subscriptionPriceChangePreviews (the `SubscriptionPriceChangePreviewsCreateInstance` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	SubscriptionPriceChangePreviewsCreateInstanceWithResponse(ctx context.Context, body SubscriptionPriceChangePreviewsCreateInstanceJSONRequestBody, reqEditors ...RequestEditorFn) (*SubscriptionPriceChangePreviewsCreateInstanceResponse, error)
+
 	// SubscriptionPricePointsEqualizationsGetToManyRelatedWithResponse performs a GET /v1/subscriptionPricePoints/{id}/equalizations (the `SubscriptionPricePointsEqualizationsGetToManyRelated` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	SubscriptionPricePointsEqualizationsGetToManyRelatedWithResponse(ctx context.Context, id string, params *SubscriptionPricePointsEqualizationsGetToManyRelatedParams, reqEditors ...RequestEditorFn) (*SubscriptionPricePointsEqualizationsGetToManyRelatedResponse, error)
+
+	// SubscriptionPriceTierEqualizationsCreateInstanceWithBodyWithResponse performs a POST /v1/subscriptionPriceTierEqualizations (the `SubscriptionPriceTierEqualizationsCreateInstance` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	SubscriptionPriceTierEqualizationsCreateInstanceWithBodyWithResponse(ctx context.Context, params *SubscriptionPriceTierEqualizationsCreateInstanceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SubscriptionPriceTierEqualizationsCreateInstanceResponse, error)
+
+	// SubscriptionPriceTierEqualizationsCreateInstanceWithResponse performs a POST /v1/subscriptionPriceTierEqualizations (the `SubscriptionPriceTierEqualizationsCreateInstance` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	SubscriptionPriceTierEqualizationsCreateInstanceWithResponse(ctx context.Context, params *SubscriptionPriceTierEqualizationsCreateInstanceParams, body SubscriptionPriceTierEqualizationsCreateInstanceJSONRequestBody, reqEditors ...RequestEditorFn) (*SubscriptionPriceTierEqualizationsCreateInstanceResponse, error)
+
+	// SubscriptionPriceTiersGetCollectionWithResponse performs a GET /v1/subscriptionPriceTiers (the `SubscriptionPriceTiersGetCollection` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	SubscriptionPriceTiersGetCollectionWithResponse(ctx context.Context, params *SubscriptionPriceTiersGetCollectionParams, reqEditors ...RequestEditorFn) (*SubscriptionPriceTiersGetCollectionResponse, error)
 
 	// SubscriptionPricesCreateInstanceWithBodyWithResponse performs a POST /v1/subscriptionPrices (the `SubscriptionPricesCreateInstance` operationId) request,
 	// with any type of body and a specified content type.
@@ -200752,6 +202411,11 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	SubscriptionPricesDeleteInstanceWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*SubscriptionPricesDeleteInstanceResponse, error)
+
+	// SubscriptionPricesAdditionalPriceTiersGetToManyRelatedWithResponse performs a GET /v1/subscriptionPrices/{id}/additionalPriceTiers (the `SubscriptionPricesAdditionalPriceTiersGetToManyRelated` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	SubscriptionPricesAdditionalPriceTiersGetToManyRelatedWithResponse(ctx context.Context, id string, params *SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParams, reqEditors ...RequestEditorFn) (*SubscriptionPricesAdditionalPriceTiersGetToManyRelatedResponse, error)
 
 	// SubscriptionPromotionalOffersCreateInstanceWithBodyWithResponse performs a POST /v1/subscriptionPromotionalOffers (the `SubscriptionPromotionalOffersCreateInstance` operationId) request,
 	// with any type of body and a specified content type.
@@ -240899,6 +242563,89 @@ func (r SubscriptionPlanAvailabilitiesAvailableTerritoriesReplaceToManyRelations
 	return ""
 }
 
+type SubscriptionPriceChangePreviewsCreateInstanceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *SubscriptionPriceChangePreviewResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r SubscriptionPriceChangePreviewsCreateInstanceResponse) GetJSON201() *SubscriptionPriceChangePreviewResponse {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SubscriptionPriceChangePreviewsCreateInstanceResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SubscriptionPriceChangePreviewsCreateInstanceResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SubscriptionPriceChangePreviewsCreateInstanceResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r SubscriptionPriceChangePreviewsCreateInstanceResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SubscriptionPriceChangePreviewsCreateInstanceResponse) GetJSON422() *ErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r SubscriptionPriceChangePreviewsCreateInstanceResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r SubscriptionPriceChangePreviewsCreateInstanceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SubscriptionPriceChangePreviewsCreateInstanceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SubscriptionPriceChangePreviewsCreateInstanceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SubscriptionPriceChangePreviewsCreateInstanceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type SubscriptionPricePointsEqualizationsGetToManyRelatedResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -240969,6 +242716,158 @@ func (r SubscriptionPricePointsEqualizationsGetToManyRelatedResponse) StatusCode
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SubscriptionPricePointsEqualizationsGetToManyRelatedResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SubscriptionPriceTierEqualizationsCreateInstanceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *SubscriptionPriceTierEqualizationResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r SubscriptionPriceTierEqualizationsCreateInstanceResponse) GetJSON201() *SubscriptionPriceTierEqualizationResponse {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SubscriptionPriceTierEqualizationsCreateInstanceResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SubscriptionPriceTierEqualizationsCreateInstanceResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SubscriptionPriceTierEqualizationsCreateInstanceResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r SubscriptionPriceTierEqualizationsCreateInstanceResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SubscriptionPriceTierEqualizationsCreateInstanceResponse) GetJSON422() *ErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r SubscriptionPriceTierEqualizationsCreateInstanceResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r SubscriptionPriceTierEqualizationsCreateInstanceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SubscriptionPriceTierEqualizationsCreateInstanceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SubscriptionPriceTierEqualizationsCreateInstanceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SubscriptionPriceTierEqualizationsCreateInstanceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SubscriptionPriceTiersGetCollectionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SubscriptionPriceTiersResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SubscriptionPriceTiersGetCollectionResponse) GetJSON200() *SubscriptionPriceTiersResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SubscriptionPriceTiersGetCollectionResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SubscriptionPriceTiersGetCollectionResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SubscriptionPriceTiersGetCollectionResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r SubscriptionPriceTiersGetCollectionResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r SubscriptionPriceTiersGetCollectionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SubscriptionPriceTiersGetCollectionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SubscriptionPriceTiersGetCollectionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SubscriptionPriceTiersGetCollectionResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -241121,6 +243020,82 @@ func (r SubscriptionPricesDeleteInstanceResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SubscriptionPricesDeleteInstanceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SubscriptionPricesAdditionalPriceTiersGetToManyRelatedResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SubscriptionPriceTiersResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SubscriptionPricesAdditionalPriceTiersGetToManyRelatedResponse) GetJSON200() *SubscriptionPriceTiersResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SubscriptionPricesAdditionalPriceTiersGetToManyRelatedResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SubscriptionPricesAdditionalPriceTiersGetToManyRelatedResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SubscriptionPricesAdditionalPriceTiersGetToManyRelatedResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r SubscriptionPricesAdditionalPriceTiersGetToManyRelatedResponse) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r SubscriptionPricesAdditionalPriceTiersGetToManyRelatedResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r SubscriptionPricesAdditionalPriceTiersGetToManyRelatedResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SubscriptionPricesAdditionalPriceTiersGetToManyRelatedResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SubscriptionPricesAdditionalPriceTiersGetToManyRelatedResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SubscriptionPricesAdditionalPriceTiersGetToManyRelatedResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -259173,6 +261148,28 @@ func (c *ClientWithResponses) SubscriptionPlanAvailabilitiesAvailableTerritories
 	return ParseSubscriptionPlanAvailabilitiesAvailableTerritoriesReplaceToManyRelationshipResponse(rsp)
 }
 
+// SubscriptionPriceChangePreviewsCreateInstanceWithBodyWithResponse performs a POST /v1/subscriptionPriceChangePreviews (the `SubscriptionPriceChangePreviewsCreateInstance` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) SubscriptionPriceChangePreviewsCreateInstanceWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SubscriptionPriceChangePreviewsCreateInstanceResponse, error) {
+	rsp, err := c.SubscriptionPriceChangePreviewsCreateInstanceWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSubscriptionPriceChangePreviewsCreateInstanceResponse(rsp)
+}
+
+// SubscriptionPriceChangePreviewsCreateInstanceWithResponse performs a POST /v1/subscriptionPriceChangePreviews (the `SubscriptionPriceChangePreviewsCreateInstance` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) SubscriptionPriceChangePreviewsCreateInstanceWithResponse(ctx context.Context, body SubscriptionPriceChangePreviewsCreateInstanceJSONRequestBody, reqEditors ...RequestEditorFn) (*SubscriptionPriceChangePreviewsCreateInstanceResponse, error) {
+	rsp, err := c.SubscriptionPriceChangePreviewsCreateInstance(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSubscriptionPriceChangePreviewsCreateInstanceResponse(rsp)
+}
+
 // SubscriptionPricePointsEqualizationsGetToManyRelatedWithResponse performs a GET /v1/subscriptionPricePoints/{id}/equalizations (the `SubscriptionPricePointsEqualizationsGetToManyRelated` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -259182,6 +261179,39 @@ func (c *ClientWithResponses) SubscriptionPricePointsEqualizationsGetToManyRelat
 		return nil, err
 	}
 	return ParseSubscriptionPricePointsEqualizationsGetToManyRelatedResponse(rsp)
+}
+
+// SubscriptionPriceTierEqualizationsCreateInstanceWithBodyWithResponse performs a POST /v1/subscriptionPriceTierEqualizations (the `SubscriptionPriceTierEqualizationsCreateInstance` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) SubscriptionPriceTierEqualizationsCreateInstanceWithBodyWithResponse(ctx context.Context, params *SubscriptionPriceTierEqualizationsCreateInstanceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SubscriptionPriceTierEqualizationsCreateInstanceResponse, error) {
+	rsp, err := c.SubscriptionPriceTierEqualizationsCreateInstanceWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSubscriptionPriceTierEqualizationsCreateInstanceResponse(rsp)
+}
+
+// SubscriptionPriceTierEqualizationsCreateInstanceWithResponse performs a POST /v1/subscriptionPriceTierEqualizations (the `SubscriptionPriceTierEqualizationsCreateInstance` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) SubscriptionPriceTierEqualizationsCreateInstanceWithResponse(ctx context.Context, params *SubscriptionPriceTierEqualizationsCreateInstanceParams, body SubscriptionPriceTierEqualizationsCreateInstanceJSONRequestBody, reqEditors ...RequestEditorFn) (*SubscriptionPriceTierEqualizationsCreateInstanceResponse, error) {
+	rsp, err := c.SubscriptionPriceTierEqualizationsCreateInstance(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSubscriptionPriceTierEqualizationsCreateInstanceResponse(rsp)
+}
+
+// SubscriptionPriceTiersGetCollectionWithResponse performs a GET /v1/subscriptionPriceTiers (the `SubscriptionPriceTiersGetCollection` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) SubscriptionPriceTiersGetCollectionWithResponse(ctx context.Context, params *SubscriptionPriceTiersGetCollectionParams, reqEditors ...RequestEditorFn) (*SubscriptionPriceTiersGetCollectionResponse, error) {
+	rsp, err := c.SubscriptionPriceTiersGetCollection(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSubscriptionPriceTiersGetCollectionResponse(rsp)
 }
 
 // SubscriptionPricesCreateInstanceWithBodyWithResponse performs a POST /v1/subscriptionPrices (the `SubscriptionPricesCreateInstance` operationId) request,
@@ -259215,6 +261245,17 @@ func (c *ClientWithResponses) SubscriptionPricesDeleteInstanceWithResponse(ctx c
 		return nil, err
 	}
 	return ParseSubscriptionPricesDeleteInstanceResponse(rsp)
+}
+
+// SubscriptionPricesAdditionalPriceTiersGetToManyRelatedWithResponse performs a GET /v1/subscriptionPrices/{id}/additionalPriceTiers (the `SubscriptionPricesAdditionalPriceTiersGetToManyRelated` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) SubscriptionPricesAdditionalPriceTiersGetToManyRelatedWithResponse(ctx context.Context, id string, params *SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParams, reqEditors ...RequestEditorFn) (*SubscriptionPricesAdditionalPriceTiersGetToManyRelatedResponse, error) {
+	rsp, err := c.SubscriptionPricesAdditionalPriceTiersGetToManyRelated(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSubscriptionPricesAdditionalPriceTiersGetToManyRelatedResponse(rsp)
 }
 
 // SubscriptionPromotionalOffersCreateInstanceWithBodyWithResponse performs a POST /v1/subscriptionPromotionalOffers (the `SubscriptionPromotionalOffersCreateInstance` operationId) request,
@@ -293338,6 +295379,74 @@ func ParseSubscriptionPlanAvailabilitiesAvailableTerritoriesReplaceToManyRelatio
 	return response, nil
 }
 
+// ParseSubscriptionPriceChangePreviewsCreateInstanceResponse parses an HTTP response from a SubscriptionPriceChangePreviewsCreateInstanceWithResponse call
+func ParseSubscriptionPriceChangePreviewsCreateInstanceResponse(rsp *http.Response) (*SubscriptionPriceChangePreviewsCreateInstanceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SubscriptionPriceChangePreviewsCreateInstanceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest SubscriptionPriceChangePreviewResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseSubscriptionPricePointsEqualizationsGetToManyRelatedResponse parses an HTTP response from a SubscriptionPricePointsEqualizationsGetToManyRelatedWithResponse call
 func ParseSubscriptionPricePointsEqualizationsGetToManyRelatedResponse(rsp *http.Response) (*SubscriptionPricePointsEqualizationsGetToManyRelatedResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -293396,6 +295505,128 @@ func ParseSubscriptionPricePointsEqualizationsGetToManyRelatedResponse(rsp *http
 
 	case rsp.StatusCode == 200:
 		// Content-type (text/csv) unsupported
+
+	}
+
+	return response, nil
+}
+
+// ParseSubscriptionPriceTierEqualizationsCreateInstanceResponse parses an HTTP response from a SubscriptionPriceTierEqualizationsCreateInstanceWithResponse call
+func ParseSubscriptionPriceTierEqualizationsCreateInstanceResponse(rsp *http.Response) (*SubscriptionPriceTierEqualizationsCreateInstanceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SubscriptionPriceTierEqualizationsCreateInstanceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest SubscriptionPriceTierEqualizationResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSubscriptionPriceTiersGetCollectionResponse parses an HTTP response from a SubscriptionPriceTiersGetCollectionWithResponse call
+func ParseSubscriptionPriceTiersGetCollectionResponse(rsp *http.Response) (*SubscriptionPriceTiersGetCollectionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SubscriptionPriceTiersGetCollectionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SubscriptionPriceTiersResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
 
 	}
 
@@ -293486,6 +295717,67 @@ func ParseSubscriptionPricesDeleteInstanceResponse(rsp *http.Response) (*Subscri
 	switch {
 	case rsp.StatusCode == 204:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSubscriptionPricesAdditionalPriceTiersGetToManyRelatedResponse parses an HTTP response from a SubscriptionPricesAdditionalPriceTiersGetToManyRelatedWithResponse call
+func ParseSubscriptionPricesAdditionalPriceTiersGetToManyRelatedResponse(rsp *http.Response) (*SubscriptionPricesAdditionalPriceTiersGetToManyRelatedResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SubscriptionPricesAdditionalPriceTiersGetToManyRelatedResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SubscriptionPriceTiersResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
 		var dest ErrorResponse
@@ -303388,14 +305680,26 @@ type ServerInterface interface {
 	// (PATCH /v1/subscriptionPlanAvailabilities/{id}/relationships/availableTerritories)
 	SubscriptionPlanAvailabilitiesAvailableTerritoriesReplaceToManyRelationship(w http.ResponseWriter, r *http.Request, id string)
 
+	// (POST /v1/subscriptionPriceChangePreviews)
+	SubscriptionPriceChangePreviewsCreateInstance(w http.ResponseWriter, r *http.Request)
+
 	// (GET /v1/subscriptionPricePoints/{id}/equalizations)
 	SubscriptionPricePointsEqualizationsGetToManyRelated(w http.ResponseWriter, r *http.Request, id string, params SubscriptionPricePointsEqualizationsGetToManyRelatedParams)
+
+	// (POST /v1/subscriptionPriceTierEqualizations)
+	SubscriptionPriceTierEqualizationsCreateInstance(w http.ResponseWriter, r *http.Request, params SubscriptionPriceTierEqualizationsCreateInstanceParams)
+
+	// (GET /v1/subscriptionPriceTiers)
+	SubscriptionPriceTiersGetCollection(w http.ResponseWriter, r *http.Request, params SubscriptionPriceTiersGetCollectionParams)
 
 	// (POST /v1/subscriptionPrices)
 	SubscriptionPricesCreateInstance(w http.ResponseWriter, r *http.Request)
 
 	// (DELETE /v1/subscriptionPrices/{id})
 	SubscriptionPricesDeleteInstance(w http.ResponseWriter, r *http.Request, id string)
+
+	// (GET /v1/subscriptionPrices/{id}/additionalPriceTiers)
+	SubscriptionPricesAdditionalPriceTiersGetToManyRelated(w http.ResponseWriter, r *http.Request, id string, params SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParams)
 
 	// (POST /v1/subscriptionPromotionalOffers)
 	SubscriptionPromotionalOffersCreateInstance(w http.ResponseWriter, r *http.Request)
@@ -335998,6 +338302,20 @@ func (siw *ServerInterfaceWrapper) SubscriptionPlanAvailabilitiesAvailableTerrit
 	handler.ServeHTTP(w, r)
 }
 
+// SubscriptionPriceChangePreviewsCreateInstance operation middleware
+func (siw *ServerInterfaceWrapper) SubscriptionPriceChangePreviewsCreateInstance(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SubscriptionPriceChangePreviewsCreateInstance(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // SubscriptionPricePointsEqualizationsGetToManyRelated operation middleware
 func (siw *ServerInterfaceWrapper) SubscriptionPricePointsEqualizationsGetToManyRelated(w http.ResponseWriter, r *http.Request) {
 
@@ -336131,6 +338449,176 @@ func (siw *ServerInterfaceWrapper) SubscriptionPricePointsEqualizationsGetToMany
 	handler.ServeHTTP(w, r)
 }
 
+// SubscriptionPriceTierEqualizationsCreateInstance operation middleware
+func (siw *ServerInterfaceWrapper) SubscriptionPriceTierEqualizationsCreateInstance(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SubscriptionPriceTierEqualizationsCreateInstanceParams
+
+	// ------------- Optional query parameter "fields[subscriptionPricePoints]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "fields[subscriptionPricePoints]", r.URL.Query(), &params.FieldsSubscriptionPricePoints, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "fields[subscriptionPricePoints]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "fields[subscriptionPricePoints]", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "include", r.URL.Query(), &params.Include, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit[priceTierPricePoints]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit[priceTierPricePoints]", r.URL.Query(), &params.LimitPriceTierPricePoints, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit[priceTierPricePoints]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit[priceTierPricePoints]", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "fields[subscriptionPriceTierEqualizations]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "fields[subscriptionPriceTierEqualizations]", r.URL.Query(), &params.FieldsSubscriptionPriceTierEqualizations, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "fields[subscriptionPriceTierEqualizations]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "fields[subscriptionPriceTierEqualizations]", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SubscriptionPriceTierEqualizationsCreateInstance(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SubscriptionPriceTiersGetCollection operation middleware
+func (siw *ServerInterfaceWrapper) SubscriptionPriceTiersGetCollection(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SubscriptionPriceTiersGetCollectionParams
+
+	// ------------- Required query parameter "filter[subscription]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, true, "filter[subscription]", r.URL.Query(), &params.FilterSubscription, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "filter[subscription]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "filter[subscription]", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "filter[territory]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "filter[territory]", r.URL.Query(), &params.FilterTerritory, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "filter[territory]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "filter[territory]", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "fields[subscriptionPriceTiers]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "fields[subscriptionPriceTiers]", r.URL.Query(), &params.FieldsSubscriptionPriceTiers, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "fields[subscriptionPriceTiers]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "fields[subscriptionPriceTiers]", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "fields[subscriptionPricePoints]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "fields[subscriptionPricePoints]", r.URL.Query(), &params.FieldsSubscriptionPricePoints, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "fields[subscriptionPricePoints]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "fields[subscriptionPricePoints]", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "include", r.URL.Query(), &params.Include, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SubscriptionPriceTiersGetCollection(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // SubscriptionPricesCreateInstance operation middleware
 func (siw *ServerInterfaceWrapper) SubscriptionPricesCreateInstance(w http.ResponseWriter, r *http.Request) {
 
@@ -336162,6 +338650,113 @@ func (siw *ServerInterfaceWrapper) SubscriptionPricesDeleteInstance(w http.Respo
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.SubscriptionPricesDeleteInstance(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SubscriptionPricesAdditionalPriceTiersGetToManyRelated operation middleware
+func (siw *ServerInterfaceWrapper) SubscriptionPricesAdditionalPriceTiersGetToManyRelated(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SubscriptionPricesAdditionalPriceTiersGetToManyRelatedParams
+
+	// ------------- Optional query parameter "filter[subscription]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "filter[subscription]", r.URL.Query(), &params.FilterSubscription, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "filter[subscription]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "filter[subscription]", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "filter[territory]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "filter[territory]", r.URL.Query(), &params.FilterTerritory, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "filter[territory]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "filter[territory]", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "fields[subscriptionPriceTiers]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "fields[subscriptionPriceTiers]", r.URL.Query(), &params.FieldsSubscriptionPriceTiers, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "fields[subscriptionPriceTiers]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "fields[subscriptionPriceTiers]", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "fields[subscriptionPricePoints]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "fields[subscriptionPricePoints]", r.URL.Query(), &params.FieldsSubscriptionPricePoints, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "fields[subscriptionPricePoints]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "fields[subscriptionPricePoints]", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "include", r.URL.Query(), &params.Include, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SubscriptionPricesAdditionalPriceTiersGetToManyRelated(w, r, id, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -337532,6 +340127,19 @@ func (siw *ServerInterfaceWrapper) SubscriptionsPricesGetToManyRelated(w http.Re
 		return
 	}
 
+	// ------------- Optional query parameter "fields[subscriptionPriceTiers]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "fields[subscriptionPriceTiers]", r.URL.Query(), &params.FieldsSubscriptionPriceTiers, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "fields[subscriptionPriceTiers]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "fields[subscriptionPriceTiers]", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "limit" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
@@ -337554,6 +340162,19 @@ func (siw *ServerInterfaceWrapper) SubscriptionsPricesGetToManyRelated(w http.Re
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit[additionalPriceTiers]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit[additionalPriceTiers]", r.URL.Query(), &params.LimitAdditionalPriceTiers, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit[additionalPriceTiers]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit[additionalPriceTiers]", Err: err})
 		}
 		return
 	}
@@ -343471,9 +346092,13 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/subscriptionPlanAvailabilities/{id}", wrapper.SubscriptionPlanAvailabilitiesUpdateInstance)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/subscriptionPlanAvailabilities/{id}/availableTerritories", wrapper.SubscriptionPlanAvailabilitiesAvailableTerritoriesGetToManyRelated)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/subscriptionPlanAvailabilities/{id}/relationships/availableTerritories", wrapper.SubscriptionPlanAvailabilitiesAvailableTerritoriesReplaceToManyRelationship)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/subscriptionPriceChangePreviews", wrapper.SubscriptionPriceChangePreviewsCreateInstance)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/subscriptionPricePoints/{id}/equalizations", wrapper.SubscriptionPricePointsEqualizationsGetToManyRelated)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/subscriptionPriceTierEqualizations", wrapper.SubscriptionPriceTierEqualizationsCreateInstance)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/subscriptionPriceTiers", wrapper.SubscriptionPriceTiersGetCollection)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/subscriptionPrices", wrapper.SubscriptionPricesCreateInstance)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/subscriptionPrices/{id}", wrapper.SubscriptionPricesDeleteInstance)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/subscriptionPrices/{id}/additionalPriceTiers", wrapper.SubscriptionPricesAdditionalPriceTiersGetToManyRelated)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/subscriptionPromotionalOffers", wrapper.SubscriptionPromotionalOffersCreateInstance)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/subscriptionPromotionalOffers/{id}", wrapper.SubscriptionPromotionalOffersDeleteInstance)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/subscriptionPromotionalOffers/{id}", wrapper.SubscriptionPromotionalOffersGetInstance)

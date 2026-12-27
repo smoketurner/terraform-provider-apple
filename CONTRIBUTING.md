@@ -69,4 +69,4 @@ when the lockfile is out of date.
 
 `make test` runs every test, including the Terraform acceptance tests, against an in-memory fake of the App Store
 Connect API. There are no live tests: the fake encodes the behavior Apple documents, so keep it faithful to the
-documentation.
+documentation. Where the live API is known to behave differently, follow the live API and say so in a comment.

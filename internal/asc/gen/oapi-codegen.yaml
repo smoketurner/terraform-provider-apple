@@ -599,7 +599,11 @@ output-options:
     - subscriptionPlanAvailabilities_availableTerritories_replaceToManyRelationship
     - subscriptionPlanAvailabilities_createInstance
     - subscriptionPlanAvailabilities_updateInstance
+    - subscriptionPriceChangePreviews_createInstance
     - subscriptionPricePoints_equalizations_getToManyRelated
+    - subscriptionPriceTierEqualizations_createInstance
+    - subscriptionPriceTiers_getCollection
+    - subscriptionPrices_additionalPriceTiers_getToManyRelated
     - subscriptionPrices_createInstance
     - subscriptionPrices_deleteInstance
     - subscriptionPromotionalOffers_createInstance

@@ -4,4 +4,6 @@ resource "apple_age_rating_declaration" "example" {
   gambling                    = false
   user_generated_content      = false
   messaging_and_chat          = false
+  shared_location             = false
+  dating_and_relationships    = false
 }

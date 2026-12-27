@@ -5,6 +5,6 @@ package apispec
 // the version and checksum it prints here, update coverage.yaml until
 // `make api-coverage` passes, and run `make generate`.
 const (
-	PinnedVersion = "4.6"
-	PinnedSHA256  = "74732362a91236dcb66eb1620f8be18c2b6060771269b483eab578473bb32763"
+	PinnedVersion = "4.6.1"
+	PinnedSHA256  = "ba2ab338aa3ecb68948aefa5514d56d22df933422b9d8b5b25f17569e0d3e259"
 )

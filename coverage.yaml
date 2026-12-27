@@ -1259,10 +1259,15 @@ operations:
   subscriptionPlanAvailabilities_createInstance: {status: covered, by: [apple_subscription_plan_availability]}
   subscriptionPlanAvailabilities_getInstance: {status: out_of_scope, reason: "plan availabilities are read through the subscription"}
   subscriptionPlanAvailabilities_updateInstance: {status: covered, by: [apple_subscription_plan_availability]}
+  subscriptionPriceChangePreviews_createInstance: {status: covered, by: [data.apple_subscription_price_change_preview]}
   subscriptionPricePoints_adjustedEqualizations_getToManyRelated: {status: out_of_scope, reason: "adjusted equalizations apply to upfront plan price changes; data.apple_subscription_price_point_equalizations lists the equalized prices"}
   subscriptionPricePoints_equalizations_getToManyRelated: {status: covered, by: [data.apple_subscription_price_point_equalizations]}
   subscriptionPricePoints_equalizations_getToManyRelationship: {status: out_of_scope, reason: "returns only linkages; the related endpoint returns the objects"}
   subscriptionPricePoints_getInstance: {status: out_of_scope, reason: "price points are found by listing the subscription's price points"}
+  subscriptionPriceTierEqualizations_createInstance: {status: covered, by: [data.apple_subscription_price_tier_equalizations]}
+  subscriptionPriceTiers_getCollection: {status: covered, by: [data.apple_subscription_price_tiers]}
+  subscriptionPrices_additionalPriceTiers_getToManyRelated: {status: covered, by: [apple_subscription_price]}
+  subscriptionPrices_additionalPriceTiers_getToManyRelationship: {status: out_of_scope, reason: "returns only linkages; the related endpoint returns the objects"}
   subscriptionPrices_createInstance: {status: covered, by: [apple_subscription_price]}
   subscriptionPrices_deleteInstance: {status: covered, by: [apple_subscription_price]}
   subscriptionPromotionalOffers_createInstance: {status: covered, by: [apple_subscription_promotional_offer]}

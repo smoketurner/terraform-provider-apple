@@ -19,6 +19,8 @@ resource "apple_age_rating_declaration" "example" {
   gambling                    = false
   user_generated_content      = false
   messaging_and_chat          = false
+  shared_location             = false
+  dating_and_relationships    = false
 }
 ```
 
@@ -37,6 +39,7 @@ resource "apple_age_rating_declaration" "example" {
 - `age_rating_override_v2` (String) Answer for `ageRatingOverrideV2`: `NONE`, `NINE_PLUS`, `THIRTEEN_PLUS`, `SIXTEEN_PLUS`, `EIGHTEEN_PLUS`, `UNRATED`. Unset answers keep their current value.
 - `alcohol_tobacco_or_drug_use_or_references` (String) Answer for `alcoholTobaccoOrDrugUseOrReferences`: `NONE`, `INFREQUENT_OR_MILD`, `FREQUENT_OR_INTENSE`, `INFREQUENT`, `FREQUENT`. Unset answers keep their current value.
 - `contests` (String) Answer for `contests`: `NONE`, `INFREQUENT_OR_MILD`, `FREQUENT_OR_INTENSE`, `INFREQUENT`, `FREQUENT`. Unset answers keep their current value.
+- `dating_and_relationships` (Boolean) Answer for `datingAndRelationships`. Unset answers keep their current value.
 - `developer_age_rating_info_url` (String) Answer for `developerAgeRatingInfoUrl`. Unset answers keep their current value.
 - `gambling` (Boolean) Answer for `gambling`. Unset answers keep their current value.
 - `gambling_simulated` (String) Answer for `gamblingSimulated`: `NONE`, `INFREQUENT_OR_MILD`, `FREQUENT_OR_INTENSE`, `INFREQUENT`, `FREQUENT`. Unset answers keep their current value.
@@ -54,6 +57,7 @@ resource "apple_age_rating_declaration" "example" {
 - `profanity_or_crude_humor` (String) Answer for `profanityOrCrudeHumor`: `NONE`, `INFREQUENT_OR_MILD`, `FREQUENT_OR_INTENSE`, `INFREQUENT`, `FREQUENT`. Unset answers keep their current value.
 - `sexual_content_graphic_and_nudity` (String) Answer for `sexualContentGraphicAndNudity`: `NONE`, `INFREQUENT_OR_MILD`, `FREQUENT_OR_INTENSE`, `INFREQUENT`, `FREQUENT`. Unset answers keep their current value.
 - `sexual_content_or_nudity` (String) Answer for `sexualContentOrNudity`: `NONE`, `INFREQUENT_OR_MILD`, `FREQUENT_OR_INTENSE`, `INFREQUENT`, `FREQUENT`. Unset answers keep their current value.
+- `shared_location` (Boolean) Answer for `sharedLocation`. Unset answers keep their current value.
 - `social_media` (Boolean) Answer for `socialMedia`. Unset answers keep their current value.
 - `social_media_age_restricted` (Boolean) Answer for `socialMediaAgeRestricted`. Unset answers keep their current value.
 - `unrestricted_web_access` (Boolean) Answer for `unrestrictedWebAccess`. Unset answers keep their current value.

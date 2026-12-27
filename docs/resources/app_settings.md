@@ -34,6 +34,7 @@ resource "apple_app_settings" "example" {
 - `accessibility_url` (String) URL of the app's accessibility information.
 - `bundle_id` (String) Bundle identifier of the app.
 - `content_rights_declaration` (String) Whether the app uses third-party content: `DOES_NOT_USE_THIRD_PARTY_CONTENT`, `USES_THIRD_PARTY_CONTENT`.
+- `group_purchase_invitation_mode` (String) Who hosts seat invitations for multiseat purchases, Apple or your app: `APPLE_HOSTED`, `DEVELOPER_HOSTED`.
 - `primary_locale` (String) Primary locale, e.g. `en-US`. The app needs an `apple_app_info_localization` for it.
 - `streamlined_purchasing_enabled` (Boolean) Whether streamlined purchasing is enabled.
 - `subscription_status_url` (String) URL that receives App Store Server Notifications.
