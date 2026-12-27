@@ -118,6 +118,7 @@ func TestGeneratorConfig(t *testing.T) {
 	got := string(b)
 	for _, s := range []string{
 		"DO NOT EDIT", "std-http-server: true", "path: overlay.yaml",
+		"{{if or .IsOptional .OmitEmpty}},omitempty{{end}}",
 		"    - bundleIds_createInstance\n", "    - bundleIds_getCollection\n",
 	} {
 		if !strings.Contains(got, s) {

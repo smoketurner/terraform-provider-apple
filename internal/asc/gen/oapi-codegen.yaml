@@ -13,6 +13,10 @@ output-options:
       formats:
         date-time:
           type: DateTime
+  struct-tags:
+    tags:
+      - name: json
+        template: '{{.FieldName}}{{if or .IsOptional .OmitEmpty}},omitempty{{end}}{{if .OmitZero}},omitzero{{end}}'
   overlay:
     path: overlay.yaml
   include-operation-ids:

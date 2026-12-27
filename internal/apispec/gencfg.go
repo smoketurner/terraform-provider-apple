@@ -11,7 +11,9 @@ import (
 // overlay renames Go types whose default names collide, and enum constants
 // always carry their type's name, e.g. CapabilitySettingKeyICLOUDVERSION.
 // date-time strings decode into DateTime (internal/asc/gen/datetime.go),
-// because Apple's offsets are not RFC 3339. It fails when no
+// because Apple's offsets are not RFC 3339. Optional nullable fields are
+// tagged omitempty, which oapi-codegen leaves out by default, because an
+// explicit null in an update clears the attribute. It fails when no
 // operation is generated, because oapi-codegen reads an empty
 // include-operation-ids as "every operation".
 func GeneratorConfig(m *Manifest) ([]byte, error) {
@@ -35,6 +37,10 @@ output-options:
       formats:
         date-time:
           type: DateTime
+  struct-tags:
+    tags:
+      - name: json
+        template: '{{.FieldName}}{{if or .IsOptional .OmitEmpty}},omitempty{{end}}{{if .OmitZero}},omitzero{{end}}'
   overlay:
     path: overlay.yaml
   include-operation-ids:
