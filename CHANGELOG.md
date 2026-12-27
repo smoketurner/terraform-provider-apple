@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/smoketurner/terraform-provider-apple/compare/v0.4.2...v0.5.0) (2026-12-27)
+
+
+### Features
+
+* support App Store Connect API 4.6.1 ([#156](https://github.com/smoketurner/terraform-provider-apple/issues/156)) ([bbf594f](https://github.com/smoketurner/terraform-provider-apple/commit/bbf594ff9fa901ebc943339b767cae46027ae7c7))
+
 ## [0.4.2](https://github.com/smoketurner/terraform-provider-apple/compare/v0.4.1...v0.4.2) (2026-12-27)
 
 
