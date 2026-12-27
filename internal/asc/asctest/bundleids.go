@@ -53,6 +53,11 @@ func (s *Server) BundleIdsCreateInstance(w http.ResponseWriter, r *http.Request)
 	b := &gen.BundleId{Id: s.newID("B"), Type: gen.BundleIdTypeBundleIds}
 	a := alloc(&b.Attributes)
 	a.Identifier, a.Name, a.Platform = new(in.Identifier), new(in.Name), new(in.Platform)
+	if in.Platform == gen.BundleIdPlatformMACOS {
+		// Observed on the live API, not documented: a bundle ID created as
+		// MAC_OS is registered and returned as UNIVERSAL.
+		a.Platform = new(gen.BundleIdPlatformUNIVERSAL)
+	}
 	a.SeedId = new(SeedID)
 	if in.SeedId != nil {
 		a.SeedId = new(*in.SeedId)

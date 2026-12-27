@@ -27,7 +27,7 @@ resource "apple_bundle_id" "app" {
 
 - `identifier` (String) Bundle identifier, e.g. `com.example.app`, or a wildcard such as `com.example.*`. Changing it creates a new bundle ID.
 - `name` (String) Name of the bundle ID in the developer account.
-- `platform` (String) Platform: `IOS`, `MAC_OS`, `UNIVERSAL`. Changing it creates a new resource.
+- `platform` (String) Platform: `IOS`, `MAC_OS`, `UNIVERSAL`. App Store Connect can register a bundle ID as `UNIVERSAL` whatever platform was requested; the configured platform is then kept. Changing it creates a new bundle ID, unless the bundle ID is `UNIVERSAL`.
 
 ### Optional
 

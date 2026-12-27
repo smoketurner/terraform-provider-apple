@@ -42,6 +42,18 @@ func newBundleIDResource() resource.Resource {
 	}}
 }
 
+// replaceUnlessUniversal forces replacement when the platform changes, except
+// from UNIVERSAL: a bundle ID registered as UNIVERSAL covers every platform.
+func replaceUnlessUniversal() planmodifier.String {
+	const description = "Changing the platform creates a new bundle ID, unless the bundle ID is UNIVERSAL."
+	return stringplanmodifier.RequiresReplaceIf(
+		func(_ context.Context, req planmodifier.StringRequest, resp *stringplanmodifier.RequiresReplaceIfFuncResponse) {
+			resp.RequiresReplace = req.StateValue.ValueString() != string(gen.BundleIdPlatformUNIVERSAL)
+		},
+		description, description,
+	)
+}
+
 func (r *bundleIDResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
 	resp.TypeName = req.ProviderTypeName + "_bundle_id"
 }
@@ -59,7 +71,14 @@ func (r *bundleIDResource) Schema(_ context.Context, _ resource.SchemaRequest, r
 				Required:            true,
 				Validators:          []validator.String{stringvalidator.LengthAtLeast(1)},
 			},
-			"platform": platformAttribute(),
+			"platform": schema.StringAttribute{
+				MarkdownDescription: "Platform: " + docValues(platforms) + ". App Store Connect can register a bundle ID as " +
+					"`UNIVERSAL` whatever platform was requested; the configured platform is then kept. Changing it creates a " +
+					"new bundle ID, unless the bundle ID is `UNIVERSAL`.",
+				Required:      true,
+				Validators:    []validator.String{oneOf(platforms)},
+				PlanModifiers: []planmodifier.String{replaceUnlessUniversal()},
+			},
 			"seed_id": schema.StringAttribute{
 				MarkdownDescription: "App ID prefix. Defaults to the team ID. Changing it creates a new bundle ID.",
 				Optional:            true,
@@ -83,7 +102,10 @@ func (m *bundleIDModel) apply(b *gen.BundleId) {
 	if a := b.Attributes; a != nil {
 		m.Identifier = stringValue(a.Identifier)
 		m.Name = stringValue(a.Name)
-		m.Platform = stringValue(a.Platform)
+		// Keep the configured platform of a bundle ID registered as UNIVERSAL.
+		if m.Platform.IsNull() || asc.Value(a.Platform) != gen.BundleIdPlatformUNIVERSAL {
+			m.Platform = stringValue(a.Platform)
+		}
 		m.SeedID = stringValue(a.SeedId)
 	}
 }

@@ -2,11 +2,13 @@ package provider
 
 import (
 	"context"
+	"fmt"
 	"regexp"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
+	"github.com/hashicorp/terraform-plugin-testing/terraform"
 
 	"github.com/smoketurner/terraform-provider-apple/internal/asc"
 	"github.com/smoketurner/terraform-provider-apple/internal/asc/asctest"
@@ -110,6 +112,84 @@ resource "apple_bundle_id" "test" {
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{plancheck.ExpectResourceAction("apple_bundle_id.test", plancheck.ResourceActionCreate)},
 				},
+			},
+		},
+	})
+}
+
+func bundleIDPlatformConfig(name, platform string) string {
+	return `
+resource "apple_bundle_id" "test" {
+  identifier = "com.example.mac"
+  name       = "` + name + `"
+  platform   = "` + platform + `"
+}
+`
+}
+
+func bundleIDAction(a plancheck.ResourceActionType) resource.ConfigPlanChecks {
+	return resource.ConfigPlanChecks{PreApply: []plancheck.PlanCheck{plancheck.ExpectResourceAction("apple_bundle_id.test", a)}}
+}
+
+// App Store Connect registers a MAC_OS bundle ID as UNIVERSAL. The configured
+// platform stays in state, and the difference never replaces the bundle ID.
+func TestAccBundleIDUniversalPlatform(t *testing.T) {
+	env := newTestEnv(t)
+	env.run(resource.TestCase{
+		Steps: []resource.TestStep{
+			{
+				Config: bundleIDPlatformConfig("Mac", "MAC_OS"),
+				Check:  resource.TestCheckResourceAttr("apple_bundle_id.test", "platform", "MAC_OS"),
+			},
+			{
+				Config:           bundleIDPlatformConfig("Mac", "MAC_OS"),
+				ConfigPlanChecks: bundleIDAction(plancheck.ResourceActionNoop),
+			},
+			{
+				Config:           bundleIDPlatformConfig("Renamed", "MAC_OS"),
+				ConfigPlanChecks: bundleIDAction(plancheck.ResourceActionUpdate),
+				Check:            resource.TestCheckResourceAttr("apple_bundle_id.test", "platform", "MAC_OS"),
+			},
+			{
+				// Any other platform change still replaces it.
+				Config:           bundleIDPlatformConfig("Renamed", "IOS"),
+				ConfigPlanChecks: bundleIDAction(plancheck.ResourceActionDestroyBeforeCreate),
+			},
+		},
+	})
+}
+
+// An import has no configured platform to keep, so UNIVERSAL lands in state.
+// Applying a MAC_OS configuration then updates the bundle ID in place.
+func TestAccBundleIDImportUniversalPlatform(t *testing.T) {
+	env := newTestEnv(t)
+	env.run(resource.TestCase{
+		Steps: []resource.TestStep{
+			{
+				PreConfig: env.outside(func(ctx context.Context, c *asc.Client) error {
+					var body gen.BundleIdCreateRequest
+					body.Data.Type = gen.BundleIdCreateRequestDataTypeBundleIds
+					a := &body.Data.Attributes
+					a.Identifier, a.Name, a.Platform = "com.example.mac", "Mac", gen.BundleIdPlatformMACOS
+					out, err := c.BundleIdsCreateInstanceWithResponse(ctx, body)
+					return asc.Err(out, err)
+				}),
+				Config:             bundleIDPlatformConfig("Mac", "MAC_OS"),
+				ResourceName:       "apple_bundle_id.test",
+				ImportState:        true,
+				ImportStateId:      "com.example.mac",
+				ImportStatePersist: true,
+				ImportStateCheck: func(states []*terraform.InstanceState) error {
+					if got := states[0].Attributes["platform"]; got != "UNIVERSAL" {
+						return fmt.Errorf("imported platform = %q, want UNIVERSAL", got)
+					}
+					return nil
+				},
+			},
+			{
+				Config:           bundleIDPlatformConfig("Mac", "MAC_OS"),
+				ConfigPlanChecks: bundleIDAction(plancheck.ResourceActionUpdate),
+				Check:            resource.TestCheckResourceAttr("apple_bundle_id.test", "platform", "MAC_OS"),
 			},
 		},
 	})
